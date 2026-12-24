@@ -156,7 +156,16 @@ class ScidecsUsage(models.AbstractModel):
     @api.model
     def _stats(self):
         """Record counts for this app. Never names, amounts or other business data."""
-        return {}
+        return {
+            "rooms": self._count("hotel.room"),
+            "room_types": self._count("hotel.room.type"),
+            "rate_plans": self._count("hotel.rate.plan"),
+            "guests": self._count("hotel.guest"),
+            "groups": self._count("hotel.group"),
+            "folios": self._count("hotel.folio"),
+            "days_closed": self._count("hotel.day.close", [("state", "=", "done")]),
+            "bookings": self._count_by("hotel.reservation", "state"),
+        }
 
     # ------------------------------------------------------------------ payload
     @api.model

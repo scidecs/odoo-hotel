@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Made-up hotel. All names, phone numbers and prices are invented. -->
+<odoo noupdate="1">
+    <record id="demo_floor_0" model="hotel.floor">
+        <field name="name">Ground</field>
+        <field name="sequence">0</field>
+    </record>
+    <record id="demo_floor_1" model="hotel.floor">
+        <field name="name">First</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="demo_floor_2" model="hotel.floor">
+        <field name="name">Second</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="demo_type_std" model="hotel.room.type">
+        <field name="name">Standard Double</field>
+        <field name="sequence">1</field>
+        <field name="price">2500</field>
+        <field name="extra_adult">600</field>
+        <field name="extra_child">300</field>
+        <field name="amenity_ids" eval="[(6, 0, [ref('amenity_ac'), ref('amenity_wifi'), ref('amenity_tv')])]"/>
+    </record>
+    <record id="demo_type_dlx" model="hotel.room.type">
+        <field name="name">Deluxe</field>
+        <field name="sequence">2</field>
+        <field name="price">4000</field>
+        <field name="extra_adult">800</field>
+        <field name="extra_child">400</field>
+        <field name="max_occupancy">4</field>
+        <field name="amenity_ids" eval="[(6, 0, [ref('amenity_ac'), ref('amenity_wifi'), ref('amenity_tv'), ref('amenity_kettle')])]"/>
+    </record>
+    <record id="demo_type_fam" model="hotel.room.type">
+        <field name="name">Family Suite</field>
+        <field name="sequence">3</field>
+        <field name="price">6500</field>
+        <field name="base_occupancy">4</field>
+        <field name="max_occupancy">6</field>
+        <field name="extra_adult">900</field>
+        <field name="extra_child">450</field>
+        <field name="amenity_ids" eval="[(6, 0, [ref('amenity_ac'), ref('amenity_wifi'), ref('amenity_kettle'), ref('amenity_balcony')])]"/>
+    </record>
+    <record id="demo_room_101" model="hotel.room">
+        <field name="name">101</field>
+        <field name="sequence">101</field>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="floor_id" ref="demo_floor_0"/>
+    </record>
+    <record id="demo_room_102" model="hotel.room">
+        <field name="name">102</field>
+        <field name="sequence">102</field>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="floor_id" ref="demo_floor_0"/>
+    </record>
+    <record id="demo_room_103" model="hotel.room">
+        <field name="name">103</field>
+        <field name="sequence">103</field>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="floor_id" ref="demo_floor_0"/>
+    </record>
+    <record id="demo_room_104" model="hotel.room">
+        <field name="name">104</field>
+        <field name="sequence">104</field>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="floor_id" ref="demo_floor_0"/>
+    </record>
+    <record id="demo_room_105" model="hotel.room">
+        <field name="name">105</field>
+        <field name="sequence">105</field>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="floor_id" ref="demo_floor_0"/>
+    </record>
+    <record id="demo_room_201" model="hotel.room">
+        <field name="name">201</field>
+        <field name="sequence">201</field>
+        <field name="room_type_id" ref="demo_type_dlx"/>
+        <field name="floor_id" ref="demo_floor_1"/>
+    </record>
+    <record id="demo_room_202" model="hotel.room">
+        <field name="name">202</field>
+        <field name="sequence">202</field>
+        <field name="room_type_id" ref="demo_type_dlx"/>
+        <field name="floor_id" ref="demo_floor_1"/>
+    </record>
+    <record id="demo_room_203" model="hotel.room">
+        <field name="name">203</field>
+        <field name="sequence">203</field>
+        <field name="room_type_id" ref="demo_type_dlx"/>
+        <field name="floor_id" ref="demo_floor_1"/>
+    </record>
+    <record id="demo_room_204" model="hotel.room">
+        <field name="name">204</field>
+        <field name="sequence">204</field>
+        <field name="room_type_id" ref="demo_type_dlx"/>
+        <field name="floor_id" ref="demo_floor_1"/>
+    </record>
+    <record id="demo_room_301" model="hotel.room">
+        <field name="name">301</field>
+        <field name="sequence">301</field>
+        <field name="room_type_id" ref="demo_type_fam"/>
+        <field name="floor_id" ref="demo_floor_2"/>
+    </record>
+    <record id="demo_room_302" model="hotel.room">
+        <field name="name">302</field>
+        <field name="sequence">302</field>
+        <field name="room_type_id" ref="demo_type_fam"/>
+        <field name="floor_id" ref="demo_floor_2"/>
+    </record>
+    <record id="demo_plan" model="hotel.rate.plan">
+        <field name="name">Bed and Breakfast</field>
+        <field name="description">Room with breakfast</field>
+    </record>
+    <record id="demo_rule_1" model="hotel.rate.rule">
+        <field name="plan_id" ref="demo_plan"/>
+        <field name="sequence">1</field>
+        <field name="name">Weekend, Deluxe</field>
+        <field name="room_type_id" ref="demo_type_dlx"/>
+        <field name="price">4800</field>
+        <field name="mon" eval="False"/>
+        <field name="tue" eval="False"/>
+        <field name="wed" eval="False"/>
+        <field name="thu" eval="False"/>
+        <field name="sun" eval="False"/>
+    </record>
+    <record id="demo_rule_2" model="hotel.rate.rule">
+        <field name="plan_id" ref="demo_plan"/>
+        <field name="sequence">2</field>
+        <field name="name">Weekend, Standard</field>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="price">2900</field>
+        <field name="mon" eval="False"/>
+        <field name="tue" eval="False"/>
+        <field name="wed" eval="False"/>
+        <field name="thu" eval="False"/>
+        <field name="sun" eval="False"/>
+    </record>
+    <record id="demo_extra_0" model="product.product">
+        <field name="name">Laundry, per bag</field>
+        <field name="type">service</field>
+        <field name="list_price">350</field>
+        <field name="hotel_extra" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="demo_extra_1" model="product.product">
+        <field name="name">Airport transfer</field>
+        <field name="type">service</field>
+        <field name="list_price">1200</field>
+        <field name="hotel_extra" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="demo_extra_2" model="product.product">
+        <field name="name">Extra breakfast</field>
+        <field name="type">service</field>
+        <field name="list_price">250</field>
+        <field name="hotel_extra" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="demo_extra_3" model="product.product">
+        <field name="name">Dinner thali</field>
+        <field name="type">service</field>
+        <field name="list_price">400</field>
+        <field name="hotel_extra" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="demo_guest_0" model="hotel.guest">
+        <field name="name">Asha Verma</field>
+        <field name="phone">+91 90000 10000</field>
+        <field name="email">guest0@example.com</field>
+    </record>
+    <record id="demo_guest_1" model="hotel.guest">
+        <field name="name">Rohan Iyer</field>
+        <field name="phone">+91 90000 10037</field>
+        <field name="email">guest1@example.com</field>
+    </record>
+    <record id="demo_guest_2" model="hotel.guest">
+        <field name="name">Meera Joshi</field>
+        <field name="phone">+91 90000 10074</field>
+        <field name="email">guest2@example.com</field>
+    </record>
+    <record id="demo_guest_3" model="hotel.guest">
+        <field name="name">Daniel Brooks</field>
+        <field name="phone">+91 90000 10111</field>
+        <field name="email">guest3@example.com</field>
+        <field name="vip" eval="True"/>
+        <field name="id_type">passport</field>
+        <field name="id_number">X0000333</field>
+    </record>
+    <record id="demo_guest_4" model="hotel.guest">
+        <field name="name">Kavya Nair</field>
+        <field name="phone">+91 90000 10148</field>
+        <field name="email">guest4@example.com</field>
+    </record>
+    <record id="demo_guest_5" model="hotel.guest">
+        <field name="name">Imran Sheikh</field>
+        <field name="phone">+91 90000 10185</field>
+        <field name="email">guest5@example.com</field>
+    </record>
+    <record id="demo_guest_6" model="hotel.guest">
+        <field name="name">Laura Conti</field>
+        <field name="phone">+91 90000 10222</field>
+        <field name="email">guest6@example.com</field>
+        <field name="id_type">passport</field>
+        <field name="id_number">X0000666</field>
+    </record>
+    <record id="demo_guest_7" model="hotel.guest">
+        <field name="name">Sanjay Kulkarni</field>
+        <field name="phone">+91 90000 10259</field>
+        <field name="email">guest7@example.com</field>
+    </record>
+    <record id="demo_guest_8" model="hotel.guest">
+        <field name="name">Neha Bansal</field>
+        <field name="phone">+91 90000 10296</field>
+        <field name="email">guest8@example.com</field>
+    </record>
+    <record id="demo_guest_9" model="hotel.guest">
+        <field name="name">Peter Lang</field>
+        <field name="phone">+91 90000 10333</field>
+        <field name="email">guest9@example.com</field>
+        <field name="id_type">passport</field>
+        <field name="id_number">X0000999</field>
+    </record>
+    <record id="demo_guest_10" model="hotel.guest">
+        <field name="name">Farah Ali</field>
+        <field name="phone">+91 90000 10370</field>
+        <field name="email">guest10@example.com</field>
+    </record>
+    <record id="demo_guest_11" model="hotel.guest">
+        <field name="name">Vivek Menon</field>
+        <field name="phone">+91 90000 10407</field>
+        <field name="email">guest11@example.com</field>
+    </record>
+    <record id="demo_guest_12" model="hotel.guest">
+        <field name="name">Test Wedding Party</field>
+        <field name="phone">+91 90000 10444</field>
+        <field name="email">guest12@example.com</field>
+    </record>
+    <record id="demo_booking_0" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_0"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="adults">2</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">phone</field>
+        <field name="room_id" ref="demo_room_101"/>
+    </record>
+    <record id="demo_booking_1" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_1"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=-2)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="adults">1</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">website</field>
+        <field name="room_id" ref="demo_room_102"/>
+    </record>
+    <record id="demo_booking_2" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_2"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=-1)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="adults">2</field>
+        <field name="children">1</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">walk_in</field>
+        <field name="room_id" ref="demo_room_104"/>
+    </record>
+    <record id="demo_booking_3" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_3"/>
+        <field name="room_type_id" ref="demo_type_dlx"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=-2)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="adults">2</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">agent</field>
+        <field name="room_id" ref="demo_room_201"/>
+    </record>
+    <record id="demo_booking_4" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_4"/>
+        <field name="room_type_id" ref="demo_type_fam"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=-1)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="adults">4</field>
+        <field name="children">1</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">email</field>
+        <field name="room_id" ref="demo_room_301"/>
+    </record>
+    <record id="demo_booking_5" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_5"/>
+        <field name="room_type_id" ref="demo_type_dlx"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="adults">2</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">phone</field>
+        <field name="room_id" ref="demo_room_202"/>
+    </record>
+    <record id="demo_booking_6" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_6"/>
+        <field name="room_type_id" ref="demo_type_dlx"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="adults">2</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">website</field>
+        <field name="room_id" ref="demo_room_203"/>
+    </record>
+    <record id="demo_booking_7" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_7"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="adults">2</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">walk_in</field>
+        <field name="room_id" ref="demo_room_103"/>
+    </record>
+    <record id="demo_booking_8" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_8"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=1)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="adults">2</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">agent</field>
+        <field name="room_id" ref="demo_room_101"/>
+    </record>
+    <record id="demo_booking_9" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_9"/>
+        <field name="room_type_id" ref="demo_type_dlx"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=6)).strftime('%Y-%m-%d')"/>
+        <field name="adults">1</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">email</field>
+        <field name="room_id" ref="demo_room_201"/>
+    </record>
+    <record id="demo_booking_10" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_10"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=4)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=7)).strftime('%Y-%m-%d')"/>
+        <field name="adults">2</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">phone</field>
+        <field name="room_id" ref="demo_room_102"/>
+    </record>
+    <record id="demo_booking_11" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_11"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="adults">1</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">website</field>
+    </record>
+    <record id="demo_booking_12" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_0"/>
+        <field name="room_type_id" ref="demo_type_dlx"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=8)).strftime('%Y-%m-%d')"/>
+        <field name="adults">2</field>
+        <field name="children">0</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">walk_in</field>
+        <field name="room_id" ref="demo_room_204"/>
+    </record>
+    <record id="demo_booking_13" model="hotel.reservation">
+        <field name="guest_id" ref="demo_guest_4"/>
+        <field name="room_type_id" ref="demo_type_fam"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=6)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=9)).strftime('%Y-%m-%d')"/>
+        <field name="adults">3</field>
+        <field name="children">2</field>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">agent</field>
+        <field name="room_id" ref="demo_room_302"/>
+    </record>
+    <record id="demo_group" model="hotel.group">
+        <field name="name">Test Wedding Party</field>
+        <field name="guest_id" ref="demo_guest_12"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=8)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_group_booking_0" model="hotel.reservation">
+        <field name="group_id" ref="demo_group"/>
+        <field name="guest_id" ref="demo_guest_12"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="room_id" ref="demo_room_101"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=8)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">phone</field>
+    </record>
+    <record id="demo_group_booking_1" model="hotel.reservation">
+        <field name="group_id" ref="demo_group"/>
+        <field name="guest_id" ref="demo_guest_12"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="room_id" ref="demo_room_102"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=8)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">phone</field>
+    </record>
+    <record id="demo_group_booking_2" model="hotel.reservation">
+        <field name="group_id" ref="demo_group"/>
+        <field name="guest_id" ref="demo_guest_12"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="room_id" ref="demo_room_103"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=8)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">phone</field>
+    </record>
+    <record id="demo_group_booking_3" model="hotel.reservation">
+        <field name="group_id" ref="demo_group"/>
+        <field name="guest_id" ref="demo_guest_12"/>
+        <field name="room_type_id" ref="demo_type_std"/>
+        <field name="room_id" ref="demo_room_104"/>
+        <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=8)).strftime('%Y-%m-%d')"/>
+        <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="rate_plan_id" ref="demo_plan"/>
+        <field name="source">phone</field>
+    </record>
+    <record id="demo_block" model="hotel.room.block">
+        <field name="room_id" ref="demo_room_105"/>
+        <field name="reason">Bathroom repair</field>
+        <field name="date_from" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="date_to" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
+    </record>
+    <function model="hotel.reservation" name="action_check_in" eval="[[ref('demo_booking_0'), ref('demo_booking_1'), ref('demo_booking_2'), ref('demo_booking_3'), ref('demo_booking_4'), ref('demo_booking_5')]]"/>
+    <record id="demo_close_2" model="hotel.day.close">
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-2)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_close_1" model="hotel.day.close">
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-1)).strftime('%Y-%m-%d')"/>
+    </record>
+    <function model="hotel.day.close" name="action_run" eval="[[ref('demo_close_2')]]"/>
+    <function model="hotel.day.close" name="action_run" eval="[[ref('demo_close_1')]]"/>
+    <record id="demo_line_1" model="hotel.folio.line">
+        <field name="folio_id" search="[('reservation_id', '=', ref('demo_booking_0'))]"/>
+        <field name="product_id" ref="demo_extra_0"/>
+        <field name="quantity">2</field>
+        <field name="price_unit">350</field>
+    </record>
+    <record id="demo_line_2" model="hotel.folio.line">
+        <field name="folio_id" search="[('reservation_id', '=', ref('demo_booking_0'))]"/>
+        <field name="product_id" ref="demo_extra_1"/>
+        <field name="quantity">1</field>
+        <field name="price_unit">1200</field>
+    </record>
+    <record id="demo_room_101" model="hotel.room">
+        <field name="hk_state">cleaning</field>
+    </record>
+    <record id="demo_room_104" model="hotel.room">
+        <field name="hk_state">clean</field>
+    </record>
+    <record id="demo_room_301" model="hotel.room">
+        <field name="hk_state">inspected</field>
+    </record>
+</odoo>

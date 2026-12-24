@@ -1,2 +1,62 @@
 id,name,model_id,group_id/id,operation,domain
 access_hotel_usage_settings,hotel.usage.settings,hotel.usage.settings,base.group_system,crud,
+access_hotel_property_housekeeping,hotel.property,hotel.property,scidecs_hotel.group_hotel_housekeeping,r,
+access_hotel_property_manager,hotel.property,hotel.property,scidecs_hotel.group_hotel_manager,ru,
+rule_hotel_property_company,hotel.property company,hotel.property,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_amenity_housekeeping,hotel.amenity,hotel.amenity,scidecs_hotel.group_hotel_housekeeping,r,
+access_hotel_amenity_manager,hotel.amenity,hotel.amenity,scidecs_hotel.group_hotel_manager,crud,
+access_hotel_floor_housekeeping,hotel.floor,hotel.floor,scidecs_hotel.group_hotel_housekeeping,r,
+access_hotel_floor_manager,hotel.floor,hotel.floor,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_floor_company,hotel.floor company,hotel.floor,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_room_type_housekeeping,hotel.room.type,hotel.room.type,scidecs_hotel.group_hotel_housekeeping,r,
+access_hotel_room_type_manager,hotel.room.type,hotel.room.type,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_room_type_company,hotel.room.type company,hotel.room.type,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_tax_band_frontdesk,hotel.tax.band,hotel.tax.band,scidecs_hotel.group_hotel_frontdesk,r,
+access_hotel_tax_band_manager,hotel.tax.band,hotel.tax.band,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_tax_band_company,hotel.tax.band company,hotel.tax.band,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_room_housekeeping,hotel.room,hotel.room,scidecs_hotel.group_hotel_housekeeping,ru,
+access_hotel_room_manager,hotel.room,hotel.room,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_room_company,hotel.room company,hotel.room,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_room_block_housekeeping,hotel.room.block,hotel.room.block,scidecs_hotel.group_hotel_housekeeping,r,
+access_hotel_room_block_frontdesk,hotel.room.block,hotel.room.block,scidecs_hotel.group_hotel_frontdesk,crud,
+rule_hotel_room_block_company,hotel.room.block company,hotel.room.block,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_rate_plan_frontdesk,hotel.rate.plan,hotel.rate.plan,scidecs_hotel.group_hotel_frontdesk,r,
+access_hotel_rate_plan_manager,hotel.rate.plan,hotel.rate.plan,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_rate_plan_company,hotel.rate.plan company,hotel.rate.plan,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_rate_rule_frontdesk,hotel.rate.rule,hotel.rate.rule,scidecs_hotel.group_hotel_frontdesk,r,
+access_hotel_rate_rule_manager,hotel.rate.rule,hotel.rate.rule,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_rate_rule_company,hotel.rate.rule company,hotel.rate.rule,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_guest_frontdesk,hotel.guest,hotel.guest,scidecs_hotel.group_hotel_frontdesk,cru,
+access_hotel_guest_manager,hotel.guest,hotel.guest,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_guest_company,hotel.guest company,hotel.guest,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_group_frontdesk,hotel.group,hotel.group,scidecs_hotel.group_hotel_frontdesk,cru,
+access_hotel_group_manager,hotel.group,hotel.group,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_group_company,hotel.group company,hotel.group,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_reservation_frontdesk,hotel.reservation,hotel.reservation,scidecs_hotel.group_hotel_frontdesk,cru,
+access_hotel_reservation_manager,hotel.reservation,hotel.reservation,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_reservation_company,hotel.reservation company,hotel.reservation,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_night_frontdesk,hotel.night,hotel.night,scidecs_hotel.group_hotel_frontdesk,r,
+access_hotel_night_manager,hotel.night,hotel.night,scidecs_hotel.group_hotel_manager,ru,
+rule_hotel_night_company,hotel.night company,hotel.night,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_folio_frontdesk,hotel.folio,hotel.folio,scidecs_hotel.group_hotel_frontdesk,cru,
+access_hotel_folio_manager,hotel.folio,hotel.folio,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_folio_company,hotel.folio company,hotel.folio,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_folio_line_frontdesk,hotel.folio.line,hotel.folio.line,scidecs_hotel.group_hotel_frontdesk,crud,
+rule_hotel_folio_line_company,hotel.folio.line company,hotel.folio.line,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_day_close_frontdesk,hotel.day.close,hotel.day.close,scidecs_hotel.group_hotel_frontdesk,cru,
+access_hotel_day_close_manager,hotel.day.close,hotel.day.close,scidecs_hotel.group_hotel_manager,crud,
+rule_hotel_day_close_company,hotel.day.close company,hotel.day.close,,crud,"[('company_id', 'in', company_ids)]"
+access_hotel_quick_booking_frontdesk,hotel.quick.booking,hotel.quick.booking,scidecs_hotel.group_hotel_frontdesk,crud,
+access_hotel_stay_change_frontdesk,hotel.stay.change,hotel.stay.change,scidecs_hotel.group_hotel_frontdesk,crud,
+access_hotel_checkout_frontdesk,hotel.checkout,hotel.checkout,scidecs_hotel.group_hotel_frontdesk,crud,
+access_hotel_payment_frontdesk,hotel.payment,hotel.payment,scidecs_hotel.group_hotel_frontdesk,crud,
+access_hotel_folio_move_frontdesk,hotel.folio.move,hotel.folio.move,scidecs_hotel.group_hotel_frontdesk,crud,
+access_hotel_group_rooms_frontdesk,hotel.group.rooms,hotel.group.rooms,scidecs_hotel.group_hotel_frontdesk,crud,
+access_hotel_occupancy_frontdesk,hotel.occupancy,hotel.occupancy,scidecs_hotel.group_hotel_frontdesk,crud,
+access_hotel_occupancy_line_frontdesk,hotel.occupancy.line,hotel.occupancy.line,scidecs_hotel.group_hotel_frontdesk,crud,
+access_hotel_room_setup_manager,hotel.room.setup,hotel.room.setup,scidecs_hotel.group_hotel_manager,crud,
+access_hotel_room_setup_line_manager,hotel.room.setup.line,hotel.room.setup.line,scidecs_hotel.group_hotel_manager,crud,
+access_account_move_frontdesk,account.move of folios,account.move,scidecs_hotel.group_hotel_frontdesk,r,"[('hotel_folio_id', '!=', False)]"
+access_account_move_line_frontdesk,account.move.line of folios,account.move.line,scidecs_hotel.group_hotel_frontdesk,r,"[('move_id.hotel_folio_id', '!=', False)]"
+access_account_payment_frontdesk,account.payment of folios,account.payment,scidecs_hotel.group_hotel_frontdesk,r,"[('hotel_folio_id', '!=', False)]"
+access_account_journal_frontdesk,account.journal of folios,account.journal,scidecs_hotel.group_hotel_frontdesk,r,"[('type', 'in', ('sale', 'cash', 'bank', 'credit'))]"

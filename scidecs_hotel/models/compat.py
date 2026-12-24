@@ -23,3 +23,15 @@ def sql_constraints(namespace, *specs):
 
 def has_field(env, model, field):
     return field in env[model]._fields
+
+
+def document_tax_mode(company):
+    """Odoo 20 decides per document whether prices include tax; 18 and 19 decide per tax (``None``)."""
+    if ODOO_MAJOR >= 20:
+        return company.account_price_include
+    return None
+
+
+def compute_taxes(taxes, price, currency, quantity=1.0, product=None, partner=None, mode=None):
+    kwargs = {"document_tax_mode": mode} if ODOO_MAJOR >= 20 and mode else {}
+    return taxes.compute_all(price, currency=currency, quantity=quantity, product=product, partner=partner, **kwargs)
