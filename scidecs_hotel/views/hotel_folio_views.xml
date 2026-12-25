@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_hotel_folio_list" model="ir.ui.view">
+        <field name="name">hotel.folio.list</field>
+        <field name="model">hotel.folio</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="name"/><field name="guest_id"/><field name="room_id"/><field name="partner_id"/><field name="group_id" optional="hide"/>
+                <field name="amount_total" sum="Total"/><field name="amount_paid" sum="Paid"/><field name="balance" sum="Balance" decoration-danger="balance &gt; 0"/>
+                <field name="invoice_id" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'open'" decoration-success="state == 'invoiced'"/>
+                <field name="currency_id" column_invisible="1"/><field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_hotel_folio_form" model="ir.ui.view">
+        <field name="name">hotel.folio.form</field>
+        <field name="model">hotel.folio</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_take_payment" string="Payment" type="object" class="btn-primary" invisible="state == 'closed'"/>
+                    <button name="action_create_invoice" string="Create Invoice" type="object" class="btn-primary" invisible="state != 'open' or not line_ids" confirm="Post the invoice? No more charges can be added to this folio after that."/>
+                    <button name="action_print_invoice" string="Print Invoice" type="object" class="btn-primary" invisible="not invoice_id"/>
+                    <button name="action_move_charges" string="Split or Move" type="object" invisible="state != 'open' or not line_ids"/>
+                    <button name="action_print" string="Print Folio" type="object"/>
+                    <button name="action_reopen" string="Reopen" type="object" invisible="state == 'open'" groups="scidecs_hotel.group_hotel_manager"/>
+                    <button name="action_close" string="Close" type="object" invisible="state != 'open' or line_ids"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,invoiced"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" invisible="not invoice_id">
+                            <div class="o_stat_info"><span class="o_stat_text">Invoice</span></div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="partner_id" readonly="state != 'open'"/><field name="guest_id"/><field name="invoice_id" invisible="not invoice_id"/></group>
+                        <group><field name="reservation_id" invisible="not reservation_id"/><field name="room_id" invisible="not room_id"/><field name="group_id" invisible="not group_id"/></group>
+                    </group>
+                    <notebook>
+                        <page string="Charges" name="charges">
+                            <field name="line_ids" readonly="state != 'open'">
+                                <list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="kind" column_invisible="1"/>
+                                    <field name="product_id" readonly="kind == 'room'" options="{'no_create': True}"/>
+                                    <field name="name"/>
+                                    <field name="quantity" readonly="kind == 'room'"/>
+                                    <field name="price_unit" readonly="kind == 'room'"/>
+                                    <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                                    <field name="price_total"/>
+                                    <field name="company_id" column_invisible="1"/><field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="amount_untaxed"/><field name="amount_tax"/><field name="amount_total" class="oe_subtotal_footer_separator"/>
+                                <field name="amount_paid"/><field name="balance" class="fw-bold"/>
+                            </group>
+                        </page>
+                        <page string="Payments" name="payments">
+                            <field name="payment_ids">
+                                <list><field name="date"/><field name="name"/><field name="journal_id"/><field name="payment_type"/><field name="memo"/><field name="amount"/><field name="state"/><field name="currency_id" column_invisible="1"/></list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_hotel_folio_search" model="ir.ui.view">
+        <field name="name">hotel.folio.search</field>
+        <field name="model">hotel.folio</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="guest_id"/><field name="partner_id"/><field name="reservation_id"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="due" string="Balance Due" domain="[('balance', '&gt;', 0)]"/>
+                <filter name="credit" string="Money to Give Back" domain="[('balance', '&lt;', 0)]"/>
+                <group><filter name="by_state" string="Status" context="{'group_by': 'state'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_hotel_folio" model="ir.actions.act_window">
+        <field name="name">Folios</field><field name="res_model">hotel.folio</field><field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No open folio</p><p>A folio opens by itself at check-in, or when you take a deposit.</p></field>
+    </record>
+    <record id="view_hotel_payment_form" model="ir.ui.view">
+        <field name="name">hotel.payment.form</field>
+        <field name="model">hotel.payment</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="folio_id" invisible="1"/><field name="company_id" invisible="1"/><field name="currency_id" invisible="1"/><field name="journal_ids" invisible="1"/>
+                <group>
+                    <group><field name="balance"/><field name="kind" widget="radio"/></group>
+                    <group><field name="amount"/><field name="journal_id" options="{'no_create': True, 'no_open': True}"/><field name="reference"/></group>
+                </group>
+                <footer><button name="action_confirm" string="Record" type="object" class="btn-primary"/><button string="Discard" special="cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_hotel_folio_move_form" model="ir.ui.view">
+        <field name="name">hotel.folio.move.form</field>
+        <field name="model">hotel.folio.move</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="folio_id" invisible="1"/><field name="company_id" invisible="1"/>
+                <p class="text-muted">Remove the charges that should stay. Use a share below 100% to divide them between two payers.</p>
+                <field name="line_ids"><list create="false"><field name="date"/><field name="name"/><field name="price_total"/><field name="currency_id" column_invisible="1"/></list></field>
+                <group>
+                    <group><field name="percent"/><field name="target" widget="radio"/></group>
+                    <group><field name="partner_id" invisible="target != 'new'" required="target == 'new'"/>
+                        <field name="target_folio_id" invisible="target != 'existing'" required="target == 'existing'" options="{'no_create': True}"/></group>
+                </group>
+                <footer><button name="action_move" string="Move" type="object" class="btn-primary"/><button string="Discard" special="cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hotel_day_close_list" model="ir.ui.view">
+        <field name="name">hotel.day.close.list</field>
+        <field name="model">hotel.day.close</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="date"/><field name="rooms_total" optional="hide"/><field name="rooms_blocked" optional="hide"/><field name="rooms_sold"/><field name="occupancy"/><field name="revenue" sum="Revenue"/><field name="adr"/><field name="revpar"/>
+                <field name="arrivals" optional="show"/><field name="departures" optional="show"/><field name="no_shows" optional="show"/>
+                <field name="run_by" optional="hide"/><field name="state" widget="badge" decoration-success="state == 'done'"/><field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_hotel_day_close_form" model="ir.ui.view">
+        <field name="name">hotel.day.close.form</field>
+        <field name="model">hotel.day.close</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_run" string="Run End of Day" type="object" class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_run" string="Run Again" type="object" invisible="state != 'done'"/>
+                    <button name="%(report_day_close)d" string="Print" type="action" invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <h2>Night of <field name="date" class="oe_inline" readonly="state == 'done'"/></h2>
+                    <p class="text-muted">Charges the night to every guest in house and stores the day's figures. You can run it again: a night is never charged twice.</p>
+                    <group>
+                        <group string="Before You Run">
+                            <field name="pending_charges"/>
+                            <field name="mark_no_show" invisible="not pending_arrival_ids"/>
+                        </group>
+                        <group string="Result" invisible="state != 'done'">
+                            <field name="charges_posted"/><field name="run_at"/><field name="run_by"/>
+                        </group>
+                    </group>
+                    <group invisible="state != 'done'">
+                        <group string="Rooms"><field name="rooms_total"/><field name="rooms_blocked"/><field name="rooms_sold"/><field name="arrivals"/><field name="departures"/><field name="no_shows"/></group>
+                        <group string="Figures"><field name="occupancy"/><field name="revenue"/><field name="adr"/><field name="revpar"/></group>
+                    </group>
+                    <div class="text-muted small" invisible="state != 'done'">
+                        Occupancy = rooms sold / (rooms - out of order). ADR = room revenue / rooms sold. RevPAR = room revenue / (rooms - out of order). Room revenue is before tax, without extras or separate discount lines.
+                    </div>
+                    <div invisible="not overdue_ids"><h3 class="text-danger">Should have left: check out or change the departure</h3>
+                        <field name="overdue_ids" readonly="1"><list><field name="name"/><field name="guest_id"/><field name="room_id"/><field name="checkout_date"/></list></field></div>
+                    <div invisible="not pending_arrival_ids"><h3>Not arrived</h3>
+                        <field name="pending_arrival_ids" readonly="1"><list><field name="name"/><field name="guest_id"/><field name="room_id"/><field name="checkin_date"/></list></field></div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hotel_day_close" model="ir.actions.act_window">
+        <field name="name">Closed Days</field><field name="res_model">hotel.day.close</field><field name="view_mode">list,form,graph</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No day closed yet</p></field>
+    </record>
+    <record id="view_hotel_day_close_graph" model="ir.ui.view">
+        <field name="name">hotel.day.close.graph</field>
+        <field name="model">hotel.day.close</field>
+        <field name="arch" type="xml"><graph type="line"><field name="date" interval="day"/><field name="occupancy" type="measure"/></graph></field>
+    </record>
+    <record id="view_hotel_occupancy_form" model="ir.ui.view">
+        <field name="name">hotel.occupancy.form</field>
+        <field name="model">hotel.occupancy</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_refresh" string="Refresh" type="object" class="btn-primary"/>
+                    <button name="action_print" string="Print" type="object"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/>
+                    <group>
+                        <group><field name="date_from"/><field name="date_to"/><field name="room_type_id" options="{'no_create': True, 'no_open': True}" placeholder="All"/></group>
+                        <group><field name="rooms_available"/><field name="rooms_sold"/><field name="occupancy"/></group>
+                        <group><field name="revenue"/></group>
+                        <group><field name="adr"/><field name="revpar"/></group>
+                    </group>
+                    <div class="text-muted small mb-2">
+                        Available = rooms - out of order. Occupancy = sold / available. ADR = room revenue / sold. RevPAR = room revenue / available.
+                        Room revenue is before tax, without extras. Past nights count guests who stayed; tonight and later also count confirmed bookings.
+                    </div>
+                    <field name="line_ids"><list limit="100"><field name="date"/><field name="rooms_total"/><field name="rooms_blocked"/><field name="rooms_sold"/><field name="occupancy"/><field name="revenue"/><field name="adr"/><field name="revpar"/><field name="currency_id" column_invisible="1"/></list></field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_hotel_room_setup_form" model="ir.ui.view">
+        <field name="name">hotel.room.setup.form</field>
+        <field name="model">hotel.room.setup</field>
+        <field name="arch" type="xml">
+            <form string="Set Up Rooms">
+                <field name="company_id" invisible="1"/>
+                <p>One line per room type and floor. Change the examples to match your hotel; you can add more later.</p>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="type_name"/><field name="price"/><field name="guests"/><field name="extra_beds"/><field name="first_number"/><field name="count"/><field name="floor"/><field name="currency_id" column_invisible="1"/>
+                    </list>
+                </field>
+                <footer><button name="action_create" string="Create Rooms" type="object" class="btn-primary"/><button string="Discard" special="cancel" class="btn-secondary"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_hotel_room_setup" model="ir.actions.act_window">
+        <field name="name">Set Up Rooms</field><field name="res_model">hotel.room.setup</field><field name="view_mode">form</field><field name="target">new</field>
+    </record>
+</odoo>
