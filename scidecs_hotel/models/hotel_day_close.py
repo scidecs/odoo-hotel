@@ -3,6 +3,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import format_date
 
 from . import compat
 
@@ -18,7 +19,7 @@ class HotelDayClose(models.Model):
     company_id = fields.Many2one("res.company", string="Property", required=True, index=True, readonly=True,
                                  default=lambda self: self.env.company)
     currency_id = fields.Many2one(related="company_id.currency_id")
-    state = fields.Selection([("draft", "To Run"), ("done", "Done")], default="draft", required=True, readonly=True)
+    state = fields.Selection([("draft", "To Run"), ("done", "Done")], default="draft", string="Status", required=True, readonly=True)
     run_at = fields.Datetime(string="Last Run", readonly=True)
     run_by = fields.Many2one("res.users", string="Run By", readonly=True)
     charges_posted = fields.Integer(string="Room Charges Posted", readonly=True)
@@ -45,6 +46,12 @@ class HotelDayClose(models.Model):
         """Before noon people close the night before, later in the day the coming night."""
         now = self.env["hotel.property"]._get()._now()
         return now.date() - timedelta(days=1) if now.hour < 12 else now.date()
+
+    @api.depends("date")
+    def _compute_display_name(self):
+        for close in self:
+            close.display_name = self.env._("Night of %s", format_date(self.env, close.date, date_format="d MMM y")) \
+                if close.date else self.env._("End of Day")
 
     def _due_nights(self):
         self.ensure_one()
