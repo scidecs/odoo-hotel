@@ -38,6 +38,34 @@ class TestAccess(HotelCommon):
         with self.assertRaises(AccessError), mute_logger("odoo.addons.base.models.ir_model", "odoo.addons.base.models.ir_access"):
             folio.invoice_id.with_user(self.desk).write({"ref": "x"})
 
+    def _other_accounting(self):
+        """Records that have nothing to do with the hotel."""
+        bill = self.env["account.move"].create({
+            "move_type": "in_invoice", "partner_id": self.partner_a.id, "company_id": self.company.id,
+            "invoice_line_ids": [(0, 0, {"name": "Linen", "price_unit": 5, "tax_ids": False})]})
+        payment = self.env["account.payment"].create({
+            "payment_type": "outbound", "partner_type": "supplier", "partner_id": self.partner_a.id, "amount": 5,
+            "journal_id": self.company_data["default_journal_bank"].id})
+        journals = self.company_data["default_journal_purchase"] | self.company_data["default_journal_misc"]
+        return [*journals, payment, bill, *bill.line_ids]
+
+    def test_accountant_with_front_desk_role(self):
+        """The front desk role takes nothing away from someone who also does the accounts."""
+        records = self._other_accounting()
+        for role in ("account.group_account_invoice", "account.group_account_readonly"):
+            user = self._user("hotel_" + role.split("_")[-1], "scidecs_hotel.group_hotel_frontdesk," + role)
+            for record in records:
+                with self.subTest(role=role, record=record):
+                    self.assertIn(record, self.env[record._name].with_user(user).search([("id", "=", record.id)]))
+                    record.with_user(user).read(["display_name"])
+
+    def test_front_desk_sees_no_other_accounting(self):
+        for record in self._other_accounting():
+            with self.subTest(record=record):
+                self.assertFalse(self.env[record._name].with_user(self.desk).search([("id", "=", record.id)]))
+                with self.assertRaises(AccessError), mute_logger("odoo.addons.base.models.ir_rule", "odoo.addons.base.models.ir_access"):
+                    record.with_user(self.desk).read(["display_name"])
+
     def test_front_desk_limits(self):
         booking = self.book(0, 2, self.r101, user=self.desk)
         booking.action_check_in()
