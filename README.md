@@ -1,7 +1,7 @@
 # Hotel PMS & Front Desk
 
 A room board, bookings, check-in and check-out, guest folio, Odoo invoice, housekeeping and end of day for a small or
-medium independent hotel, guest house or serviced apartment. Free, LGPL-3, for Odoo 18, 19 and 20, Community and
+medium independent hotel, guest house or serviced apartment. Free, LGPL-3, for Odoo 17, 18, 19 and 20, Community and
 Enterprise. Published by [Scidecs](https://www.scidecs.com).
 
 ## What it does

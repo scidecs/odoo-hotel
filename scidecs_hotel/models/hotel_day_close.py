@@ -29,10 +29,10 @@ class HotelDayClose(models.Model):
     rooms_total = fields.Integer(string="Rooms", readonly=True)
     rooms_blocked = fields.Integer(string="Out of Order", readonly=True)
     rooms_sold = fields.Integer(string="Rooms Sold", readonly=True)
-    occupancy = fields.Float(string="Occupancy %", readonly=True, digits=(5, 1), aggregator="avg")
+    occupancy = fields.Float(string="Occupancy %", readonly=True, digits=(5, 1), **compat.aggregator("avg"))
     revenue = fields.Monetary(string="Room Revenue", readonly=True)
-    adr = fields.Monetary(string="ADR", readonly=True, aggregator=None)
-    revpar = fields.Monetary(string="RevPAR", readonly=True, aggregator=None)
+    adr = fields.Monetary(string="ADR", readonly=True, **compat.aggregator(None))
+    revpar = fields.Monetary(string="RevPAR", readonly=True, **compat.aggregator(None))
     arrivals = fields.Integer(readonly=True)
     departures = fields.Integer(readonly=True)
     no_shows = fields.Integer(string="No-shows", readonly=True)
@@ -88,7 +88,7 @@ class HotelDayClose(models.Model):
             raise UserError(self.env._("A finished day can't be deleted. Run it again to refresh its figures."))
 
     def action_run(self):
-        self.check_access("write")
+        compat.check_access(self, "write")
         self._run()
 
     def _run(self):

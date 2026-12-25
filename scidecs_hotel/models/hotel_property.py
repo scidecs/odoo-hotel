@@ -70,6 +70,13 @@ class HotelProperty(models.Model):
     def _today(self, company=None):
         return self._get(company)._now().date()
 
+    @api.model
+    def _setup_crons(self):
+        """Odoo 17 runs a scheduled action once unless told to repeat it; later versions always repeat."""
+        crons = self.env.ref("scidecs_hotel.cron_hotel_daily") | self.env.ref("scidecs_hotel.cron_scidecs_usage")
+        if "numbercall" in crons._fields:
+            crons.write({"numbercall": -1})
+
     def _now(self):
         return fields.Datetime.context_timestamp(self.with_context(tz=self.tz or "UTC"), fields.Datetime.now())
 

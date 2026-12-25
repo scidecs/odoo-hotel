@@ -2,6 +2,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from ..models import compat
 from .hotel_checkout import payment_journals
 
 
@@ -54,7 +55,7 @@ class HotelFolioMove(models.TransientModel):
     def action_move(self):
         self.ensure_one()
         source, lines = self.folio_id, self.line_ids
-        source.check_access("write")
+        compat.check_access(source, "write")
         source._check_open()
         if not lines or lines.folio_id != source:
             raise UserError(self.env._("Choose the charges to move."))
@@ -64,7 +65,7 @@ class HotelFolioMove(models.TransientModel):
             target = self.target_folio_id
             if not target or target == source or target.company_id != source.company_id:
                 raise UserError(self.env._("Choose another open folio of this property."))
-            target.check_access("write")
+            compat.check_access(target, "write")
             target._check_open()
         else:
             if not self.partner_id:

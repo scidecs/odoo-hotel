@@ -98,7 +98,8 @@ class TestFolio(HotelCommon):
                     self.company.account_price_include = "tax_included" if included else "tax_excluded"
                 a, b, c = self.env["account.tax"].create([{
                     "name": "%s %s %s" % (rate, method, included), "amount": rate, "type_tax_use": "sale", "company_id": self.company.id,
-                    "price_include_override": "tax_included" if included else "tax_excluded"} for rate in (2.5, 2.52, 18)])
+                    **({"price_include_override": "tax_included" if included else "tax_excluded"} if compat.ODOO_MAJOR >= 18
+                       else {"price_include": included})} for rate in (2.5, 2.52, 18)])
                 self.std.tax_ids = a | b
                 booking = self.stay(3, manual_price=True, nightly_price=1333.33)
                 folio = booking._get_folio()

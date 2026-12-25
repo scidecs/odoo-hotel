@@ -3,6 +3,8 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 
+from . import compat
+
 
 class HotelBoard(models.AbstractModel):
     """Data for the room board, the first screen of the app."""
@@ -21,7 +23,7 @@ class HotelBoard(models.AbstractModel):
 
     @api.model
     def get_data(self, start=False, days=14):
-        self.env["hotel.reservation"].check_access("read")
+        compat.check_access(self.env["hotel.reservation"], "read")
         company = self.env.company
         today = self.env["hotel.property"]._today()
         days = max(7, min(int(days), 31))

@@ -5,6 +5,8 @@ from odoo.tools import formatLang
 
 from . import compat
 
+NOT_PAID = ("draft", "canceled", "cancel", "rejected")  # "cancel" is Odoo 17
+
 
 class HotelFolio(models.Model):
     """The running bill of a guest or a group. It becomes one Odoo invoice."""
@@ -56,7 +58,7 @@ class HotelFolio(models.Model):
             for folio in self.filtered(lambda f: f.partner_id.id != vals["partner_id"]):
                 if folio.state != "open":
                     raise UserError(self.env._("%s is already invoiced.", folio.name))
-                if folio.sudo().payment_ids.filtered(lambda p: p.state not in ("draft", "canceled", "rejected")):
+                if folio.sudo().payment_ids.filtered(lambda p: p.state not in NOT_PAID):
                     raise UserError(self.env._(
                         "A payment is already recorded for %s. Move the charges to a new folio to bill someone else.",
                         folio.partner_id.name))
@@ -72,18 +74,10 @@ class HotelFolio(models.Model):
     def _tax_totals(self):
         """Totals from Odoo's own invoice tax engine, so the invoice gives exactly the same figures."""
         self.ensure_one()
-        Tax = self.env["account.tax"].sudo()
-        base_lines = []
-        for line in self.line_ids.sorted(lambda l: (l.date, l.id or l._origin.id or 0)):
-            values = {"tax_ids": line.tax_ids, "quantity": line.quantity, "price_unit": line.price_unit,
-                      "currency_id": self.currency_id, "partner_id": self.partner_id, "product_id": line.product_id,
-                      "rate": 1.0}
-            if self.tax_mode:
-                values["document_tax_mode"] = self.tax_mode
-            base_lines.append(Tax._prepare_base_line_for_taxes_computation(line, **values))
-        Tax._add_tax_details_in_base_lines(base_lines, self.company_id)
-        Tax._round_base_lines_tax_details(base_lines, self.company_id)
-        return Tax._get_tax_totals_summary(base_lines, self.currency_id, self.company_id)
+        return compat.tax_totals(
+            [(line, line.product_id, line.tax_ids, line.price_unit, line.quantity)
+             for line in self.line_ids.sorted(lambda l: (l.date, l.id or l._origin.id or 0))],
+            self.partner_id, self.currency_id, self.company_id, self.tax_mode)
 
     @api.depends("line_ids.quantity", "line_ids.price_unit", "line_ids.tax_ids", "line_ids.date", "line_ids.product_id",
                  "partner_id")
@@ -92,16 +86,13 @@ class HotelFolio(models.Model):
             if not folio.line_ids:
                 folio.amount_untaxed = folio.amount_tax = folio.amount_total = 0.0
                 continue
-            totals = folio._tax_totals()
-            folio.amount_untaxed = totals["base_amount_currency"]
-            folio.amount_tax = totals["tax_amount_currency"]
-            folio.amount_total = totals["total_amount_currency"]
+            folio.amount_untaxed, folio.amount_tax, folio.amount_total = folio._tax_totals()
 
     @api.depends("amount_total", "state", "payment_ids.state", "payment_ids.amount", "payment_ids.payment_type",
                  "payment_ids.move_id.line_ids.amount_residual", "invoice_id.amount_residual", "invoice_id.state")
     def _compute_balance(self):
         for folio in self:
-            payments = folio.payment_ids.filtered(lambda p: p.state not in ("draft", "canceled", "rejected"))
+            payments = folio.payment_ids.filtered(lambda p: p.state not in NOT_PAID)
             folio.amount_paid = sum(p.amount if p.payment_type == "inbound" else -p.amount for p in payments)
             invoice = folio.invoice_id
             if invoice.state == "posted":
@@ -156,7 +147,7 @@ class HotelFolio(models.Model):
         Front desk staff have no accounting rights, so the payment is created with sudo after the checks here.
         """
         self.ensure_one()
-        self.check_access("write")
+        compat.check_access(self, "write")
         currency = self.currency_id
         if currency.compare_amounts(amount, 0) <= 0:
             raise UserError(self.env._("Enter an amount above zero."))
@@ -171,7 +162,10 @@ class HotelFolio(models.Model):
             "amount": amount, "currency_id": currency.id, "journal_id": journal.id,
             "date": date or self.env["hotel.property"]._today(self.company_id),
             "memo": " ".join(filter(None, [self.name, reference])), "hotel_folio_id": self.id})
-        if not payment.outstanding_account_id:
+        if compat.ODOO_MAJOR < 18:
+            # A payment is also a journal entry there; the link lets front desk staff read it.
+            payment.move_id.hotel_folio_id = self.id
+        elif not payment.outstanding_account_id:
             payment.outstanding_account_id = payment._get_outstanding_account(direction)
         payment.action_post()
         self.message_post(body=self.env._(
@@ -184,7 +178,7 @@ class HotelFolio(models.Model):
     def _reconcile(self):
         """Match the folio's payments and refunds with its invoice."""
         for folio in self.sudo():
-            payments = folio.payment_ids.filtered(lambda p: p.state not in ("draft", "canceled", "rejected"))
+            payments = folio.payment_ids.filtered(lambda p: p.state not in NOT_PAID)
             lines = payments._hotel_receivable_lines()
             if folio.invoice_id.state == "posted":
                 lines |= folio.invoice_id.line_ids.filtered(lambda l: l.account_id.account_type == "asset_receivable")
@@ -219,7 +213,7 @@ class HotelFolio(models.Model):
 
     def action_create_invoice(self):
         """Create and post the invoice, check it against the folio and match the payments."""
-        self.check_access("write")
+        compat.check_access(self, "write")
         for folio in self:
             folio._check_open()
             if not folio.line_ids:

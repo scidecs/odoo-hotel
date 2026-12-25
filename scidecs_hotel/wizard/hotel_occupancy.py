@@ -4,6 +4,8 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from ..models import compat
+
 
 class HotelOccupancy(models.TransientModel):
     _name = "hotel.occupancy"
@@ -30,7 +32,7 @@ class HotelOccupancy(models.TransientModel):
 
     def action_refresh(self):
         self.ensure_one()
-        self.env["hotel.reservation"].check_access("read")
+        compat.check_access(self.env["hotel.reservation"], "read")
         if self.date_to < self.date_from or (self.date_to - self.date_from).days > 366:
             raise UserError(self.env._("Choose a period of at most one year that ends after it starts."))
         Night = self.env["hotel.night"]

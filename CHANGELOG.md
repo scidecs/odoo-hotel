@@ -2,7 +2,7 @@
 
 ## 1.0.0 (December 2026)
 
-First release for Odoo 18, 19 and 20.
+First release for Odoo 17, 18, 19 and 20.
 
 - Room board with free rooms per night and one-screen booking
 - Bookings, small groups, rate plans by season and weekday, extra-person charges

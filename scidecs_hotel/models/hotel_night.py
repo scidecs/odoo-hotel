@@ -50,7 +50,7 @@ class HotelNight(models.Model):
         if not self.env.su:
             if set(vals) != {"price"}:
                 raise AccessError(self.env._("Only the price of a night can be changed here."))
-            self.check_access("write")
+            compat.check_access(self, "write")
             if any(night.posted for night in self):
                 raise UserError(self.env._("This night is already on the folio. Remove the charge there first."))
             if vals["price"] < 0:
