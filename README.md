@@ -80,6 +80,9 @@ The source tree is in Odoo 19 form. `python3 scripts/make_series.py <17|18|19|20
 
 ## Usage reporting and update alerts
 
+After an install or upgrade from Apps, an administrator is asked once for an email or phone number for update alerts and
+set-up help. *Skip* sends nothing and is not asked again.
+
 The app checks once a day for updates and critical fixes and shows them in *Hotel > Updates & Alerts*. The daily report
 contains an install ID, the Odoo address, company names and country, Odoo and app versions, user counts,
 record counts for this app and an alert contact if you entered one. Never guests, ID documents, bookings, rates or amounts.
