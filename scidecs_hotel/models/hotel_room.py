@@ -144,7 +144,7 @@ class HotelTaxBand(models.Model):
 class HotelRoom(models.Model):
     _name = "hotel.room"
     _description = "Room"
-    _inherit = ["mail.thread"]
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "sequence, name"
     _check_company_auto = True
 

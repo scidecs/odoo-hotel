@@ -12,7 +12,7 @@ class HotelFolio(models.Model):
     """The running bill of a guest or a group. It becomes one Odoo invoice."""
     _name = "hotel.folio"
     _description = "Guest Folio"
-    _inherit = ["mail.thread"]
+    _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "id desc"
     _check_company_auto = True
 
