@@ -15,6 +15,7 @@ Clearer screens and a new store page. Bookings, prices, charges and stored amoun
 - Occupancy report: revenue, ADR and RevPAR stand together
 - Registration card and end of day sheet: longer dates stay on one line
 - The example wedding group has a more natural name
+- After an install or upgrade from Apps, an administrator can leave an email or phone number for update alerts and set-up help. It is asked once and can be skipped
 
 ## 1.0.0 (December 2026)
 
