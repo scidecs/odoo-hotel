@@ -26,7 +26,7 @@ class HotelFolio(models.Model):
     is_main = fields.Boolean(readonly=True, copy=False, help="Takes the room charges of its booking.")
     partner_id = fields.Many2one("res.partner", string="Bill To", required=True, tracking=True, ondelete="restrict")
     state = fields.Selection([("open", "Open"), ("invoiced", "Invoiced"), ("closed", "Closed")],
-                             default="open", required=True, readonly=True, tracking=True, copy=False)
+                             default="open", string="Status", required=True, readonly=True, tracking=True, copy=False)
     line_ids = fields.One2many("hotel.folio.line", "folio_id", string="Charges", copy=False)
     payment_ids = fields.One2many("account.payment", "hotel_folio_id", string="Payments", readonly=True)
     invoice_id = fields.Many2one("account.move", string="Invoice", readonly=True, copy=False, index=True)

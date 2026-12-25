@@ -7,7 +7,7 @@ Hotel PMS & Front Desk
 ======================
 Rooms, bookings, check-in, guest folio and housekeeping. Free, for Odoo 17, 18, 19 and 20, Community and Enterprise.
 """,
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Services",
     "author": "Scidecs",
     "maintainer": "Scidecs",

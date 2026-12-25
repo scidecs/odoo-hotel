@@ -25,7 +25,7 @@
             <div class="page">
                 <h2>Guest Registration Card</h2>
                 <table class="table table-sm table-bordered">
-                    <tr><th width="25%">Booking</th><td><span t-field="o.name"/></td><th width="20%">Room</th><td><span t-field="o.room_id"/> <span t-field="o.room_type_id"/></td></tr>
+                    <tr><th width="16%">Booking</th><td><span t-field="o.name"/></td><th width="16%">Room</th><td><span t-field="o.room_id"/> <span t-field="o.room_type_id"/></td></tr>
                     <tr><th>Guest</th><td><span t-field="o.guest_id.name"/></td><th>Phone</th><td><span t-field="o.guest_id.phone"/></td></tr>
                     <tr><th>Address</th><td colspan="3"><span t-field="o.guest_id.street"/> <span t-field="o.guest_id.city"/> <span t-field="o.guest_id.state_id"/> <span t-field="o.guest_id.zip"/> <span t-field="o.guest_id.country_id"/></td></tr>
                     <tr><th>Nationality</th><td><span t-field="o.guest_id.nationality_id"/></td><th>ID</th><td><span t-field="o.guest_id.id_type"/> <span t-field="o.guest_id.id_number_masked"/></td></tr>
@@ -72,7 +72,7 @@
                 <t t-foreach="[('Arrivals', [('checkin_date', '=', o.date), ('state', 'in', ('checked_in', 'checked_out'))]), ('Departures', [('checkout_date', '=', o.date), ('state', '=', 'checked_out')]), ('Slept in the hotel', [('checkin_date', '&lt;=', o.date), ('checkout_date', '&gt;', o.date), ('state', 'in', ('checked_in', 'checked_out'))]), ('No-shows', [('checkin_date', '=', o.date), ('state', '=', 'no_show')])]" t-as="part">
                     <t t-set="rows" t-value="Booking.search(base + part[1], order='room_id, id')"/>
                     <h4><span t-out="part[0]"/> (<span t-out="len(rows)"/>)</h4>
-                    <table class="table table-sm" t-if="rows"><tr t-foreach="rows" t-as="r"><td width="15%"><span t-field="r.room_id"/></td><td width="20%"><span t-field="r.name"/></td><td><span t-field="r.guest_id.name"/></td><td width="30%"><span t-field="r.checkin_date"/> - <span t-field="r.checkout_date"/></td></tr></table>
+                    <table class="table table-sm" t-if="rows"><tr t-foreach="rows" t-as="r"><td width="15%"><span t-field="r.room_id"/></td><td width="20%"><span t-field="r.name"/></td><td><span t-field="r.guest_id.name"/></td><td width="38%" class="text-nowrap"><span t-field="r.checkin_date"/> - <span t-field="r.checkout_date"/></td></tr></table>
                 </t>
                 <p class="text-muted small">Occupancy = sold / (rooms - out of order). ADR = room revenue / sold. RevPAR = room revenue / (rooms - out of order). Revenue before tax, without extras.</p>
             </div>

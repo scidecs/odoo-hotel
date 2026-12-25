@@ -65,3 +65,7 @@ class TestScreens(HotelCommon):
             action = self.env.ref("scidecs_hotel.action_hotel_" + name).with_user(self.desk).run()
             self.assertTrue(action["res_model"])
         self.assertEqual(self.env.ref("scidecs_hotel.action_hotel_property").with_user(self.boss).run()["res_model"], "hotel.property")
+
+    def test_day_close_title(self):
+        close = self.env["hotel.day.close"].create({"date": "2026-12-24", "company_id": self.company.id})
+        self.assertEqual(close.with_context(lang="en_US").display_name, "Night of 24 Dec 2026")
