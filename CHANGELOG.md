@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.0.1 (December 2026)
+
+Clearer screens and a new store page. Bookings, prices, charges and stored amounts stay the same.
+
+- Column titles in the booking, guest, group, room type, rate plan, tax band, room set-up and closed day lists are no longer cut
+- The phone number is hidden at first in the booking lists; switch it on with the column button
+- "State" is now called "Status", with the same colours in every list
+- All four housekeeping columns fit on a laptop screen, and the cleaner stands beside the button
+- A day that isn't closed yet shows no figures instead of zeros
+- A closed day is titled "Night of 24 Dec 2026" instead of a bare date
+- A rate plan line shows extra-person prices only when it has its own
+- Prices of extras show the currency
+- Occupancy report: revenue, ADR and RevPAR stand together
+- Registration card and end of day sheet: longer dates stay on one line
+- The example wedding group has a more natural name
+- After an install or upgrade from Apps, an administrator can leave an email or phone number for update alerts and set-up help. It is asked once and can be skipped
+
 ## 1.0.0 (December 2026)
 
 First release for Odoo 17, 18, 19 and 20.
