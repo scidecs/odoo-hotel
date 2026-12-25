@@ -81,6 +81,7 @@
         <field name="model">hotel.room</field>
         <field name="arch" type="xml">
             <list multi_edit="1">
+                <field name="company_id" column_invisible="1"/>
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="room_type_id"/>

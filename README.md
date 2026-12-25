@@ -24,7 +24,8 @@ Enterprise. Published by [Scidecs](https://www.scidecs.com).
 1. Install the app. Make sure the company has a chart of accounts and a cash or bank journal.
 2. Open **Hotel**, press **Set Up Rooms** and fill in one line per room type and floor.
 3. **Configuration > Property Settings**: time zone, default rate plan, ID rules, automatic end of day.
-4. **Configuration > Room Types**: pick your taxes. If the tax depends on the nightly price, fill in **Room Tax Bands**.
+4. **Configuration > Room Types**: pick your taxes. If a tax is not in the list, switch it on under
+   *Invoicing > Configuration > Taxes* (Odoo 19 leaves the Indian ones off at first). If the tax depends on the nightly price, fill in **Room Tax Bands**.
 5. **Configuration > Extras**: what guests can put on their folio.
 6. Give staff a role on their user form: *Housekeeping*, *Front Desk* or *Hotel Manager*.
 
