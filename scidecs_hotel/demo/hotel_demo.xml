@@ -230,7 +230,7 @@
         <field name="email">guest11@example.com</field>
     </record>
     <record id="demo_guest_12" model="hotel.guest">
-        <field name="name">Test Wedding Party</field>
+        <field name="name">Divya Pillai</field>
         <field name="phone">+91 90000 10444</field>
         <field name="email">guest12@example.com</field>
     </record>
@@ -388,7 +388,7 @@
         <field name="room_id" ref="demo_room_302"/>
     </record>
     <record id="demo_group" model="hotel.group">
-        <field name="name">Test Wedding Party</field>
+        <field name="name">Pillai Wedding</field>
         <field name="guest_id" ref="demo_guest_12"/>
         <field name="checkin_date" eval="(DateTime.today() + relativedelta(days=8)).strftime('%Y-%m-%d')"/>
         <field name="checkout_date" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
