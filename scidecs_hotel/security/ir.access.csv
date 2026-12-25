@@ -59,4 +59,4 @@ access_hotel_room_setup_line_manager,hotel.room.setup.line,hotel.room.setup.line
 access_account_move_frontdesk,account.move of folios,account.move,scidecs_hotel.group_hotel_frontdesk,r,"[('hotel_folio_id', '!=', False)]"
 access_account_move_line_frontdesk,account.move.line of folios,account.move.line,scidecs_hotel.group_hotel_frontdesk,r,"[('move_id.hotel_folio_id', '!=', False)]"
 access_account_payment_frontdesk,account.payment of folios,account.payment,scidecs_hotel.group_hotel_frontdesk,r,"[('hotel_folio_id', '!=', False)]"
-access_account_journal_frontdesk,account.journal of folios,account.journal,scidecs_hotel.group_hotel_frontdesk,r,"[('type', 'in', ('sale', 'cash', 'bank', 'credit'))]"
+access_account_journal_frontdesk,account.journal,account.journal,scidecs_hotel.group_hotel_frontdesk,r,
