@@ -31,3 +31,11 @@
 // Plain characters: Odoo 20 has another icon font than Odoo 17 to 19.
 .o_hotel_glyph { font-size: 1.4em; line-height: 0.8; }
 .o_hotel_caret { display: inline-block; width: 1em; }
+
+// Short number boxes inside a sentence: "2 adults, 0 children".
+.o_field_widget.o_hotel_count_input { flex: 0 0 3rem !important; width: 3rem !important; min-width: 0 !important; }
+
+// All four cleaning columns fit on a 1280 pixel screen.
+@media (min-width: 768px) {
+    .o_hotel_hk, .o_hotel_hk .o_kanban_renderer { --KanbanGroup-width: 304px !important; }
+}
