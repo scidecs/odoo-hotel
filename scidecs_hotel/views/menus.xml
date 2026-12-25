@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_hotel_board" model="ir.actions.client">
+        <field name="name">Room Board</field>
+        <field name="tag">scidecs_hotel.board</field>
+    </record>
+    <record id="action_hotel_day_close_today" model="ir.actions.server">
+        <field name="name">End of Day</field>
+        <field name="model_id" ref="model_hotel_day_close"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_today()</field>
+    </record>
+    <record id="action_hotel_occupancy" model="ir.actions.server">
+        <field name="name">Occupancy, ADR and RevPAR</field>
+        <field name="model_id" ref="model_hotel_occupancy"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+    </record>
+    <record id="action_hotel_property" model="ir.actions.server">
+        <field name="name">Property Settings</field>
+        <field name="model_id" ref="model_hotel_property"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_settings()</field>
+    </record>
+    <record id="action_hotel_arrivals" model="ir.actions.server">
+        <field name="name">Arrivals</field>
+        <field name="model_id" ref="model_hotel_reservation"/>
+        <field name="state">code</field>
+        <field name="code">action = env['hotel.board'].open_list('arrivals')</field>
+    </record>
+    <record id="action_hotel_departures" model="ir.actions.server">
+        <field name="name">Departures</field>
+        <field name="model_id" ref="model_hotel_reservation"/>
+        <field name="state">code</field>
+        <field name="code">action = env['hotel.board'].open_list('departures')</field>
+    </record>
+    <record id="action_hotel_in_house" model="ir.actions.server">
+        <field name="name">In House</field>
+        <field name="model_id" ref="model_hotel_reservation"/>
+        <field name="state">code</field>
+        <field name="code">action = env['hotel.board'].open_list('in_house')</field>
+    </record>
+
+    <menuitem id="menu_scidecs_hotel_root" name="Hotel" sequence="90"
+              web_icon="scidecs_hotel,static/description/icon.png" groups="group_hotel_housekeeping"/>
+    <menuitem id="menu_hotel_board" name="Room Board" parent="menu_scidecs_hotel_root" action="action_hotel_board" sequence="1" groups="group_hotel_frontdesk"/>
+    <menuitem id="menu_hotel_front" name="Front Desk" parent="menu_scidecs_hotel_root" sequence="5" groups="group_hotel_frontdesk"/>
+    <menuitem id="menu_hotel_arrivals" name="Arrivals" parent="menu_hotel_front" action="action_hotel_arrivals" sequence="1"/>
+    <menuitem id="menu_hotel_departures" name="Departures" parent="menu_hotel_front" action="action_hotel_departures" sequence="2"/>
+    <menuitem id="menu_hotel_in_house" name="In House" parent="menu_hotel_front" action="action_hotel_in_house" sequence="3"/>
+    <menuitem id="menu_hotel_reservation" name="All Bookings" parent="menu_hotel_front" action="action_hotel_reservation" sequence="4"/>
+    <menuitem id="menu_hotel_group" name="Groups" parent="menu_hotel_front" action="action_hotel_group" sequence="5"/>
+    <menuitem id="menu_hotel_guest" name="Guests" parent="menu_hotel_front" action="action_hotel_guest" sequence="6"/>
+    <menuitem id="menu_hotel_folio" name="Folios" parent="menu_scidecs_hotel_root" action="action_hotel_folio" sequence="10" groups="group_hotel_frontdesk"/>
+    <menuitem id="menu_hotel_hk" name="Housekeeping" parent="menu_scidecs_hotel_root" sequence="15"/>
+    <menuitem id="menu_hotel_hk_board" name="Cleaning Board" parent="menu_hotel_hk" action="action_hotel_housekeeping" sequence="1"/>
+    <menuitem id="menu_hotel_block" name="Out of Order" parent="menu_hotel_hk" action="action_hotel_room_block" sequence="2" groups="group_hotel_frontdesk"/>
+    <menuitem id="menu_hotel_day_close" name="End of Day" parent="menu_scidecs_hotel_root" action="action_hotel_day_close_today" sequence="20" groups="group_hotel_frontdesk"/>
+    <menuitem id="menu_hotel_reports" name="Reports" parent="menu_scidecs_hotel_root" sequence="25" groups="group_hotel_frontdesk"/>
+    <menuitem id="menu_hotel_occupancy" name="Occupancy, ADR and RevPAR" parent="menu_hotel_reports" action="action_hotel_occupancy" sequence="1"/>
+    <menuitem id="menu_hotel_closed_days" name="Closed Days" parent="menu_hotel_reports" action="action_hotel_day_close" sequence="2"/>
+    <menuitem id="menu_hotel_config" name="Configuration" parent="menu_scidecs_hotel_root" sequence="90" groups="group_hotel_manager"/>
+    <menuitem id="menu_hotel_room_setup" name="Set Up Rooms" parent="menu_hotel_config" action="action_hotel_room_setup" sequence="1"/>
+    <menuitem id="menu_hotel_room" name="Rooms" parent="menu_hotel_config" action="action_hotel_room" sequence="2"/>
+    <menuitem id="menu_hotel_room_type" name="Room Types" parent="menu_hotel_config" action="action_hotel_room_type" sequence="3"/>
+    <menuitem id="menu_hotel_rate_plan" name="Rate Plans" parent="menu_hotel_config" action="action_hotel_rate_plan" sequence="4"/>
+    <menuitem id="menu_hotel_tax_band" name="Room Tax Bands" parent="menu_hotel_config" action="action_hotel_tax_band" sequence="5"/>
+    <menuitem id="menu_hotel_extra" name="Extras" parent="menu_hotel_config" action="action_hotel_extra" sequence="6"/>
+    <menuitem id="menu_hotel_floor" name="Floors" parent="menu_hotel_config" action="action_hotel_floor" sequence="7"/>
+    <menuitem id="menu_hotel_amenity" name="Amenities" parent="menu_hotel_config" action="action_hotel_amenity" sequence="8"/>
+    <menuitem id="menu_hotel_property" name="Property Settings" parent="menu_hotel_config" action="action_hotel_property" sequence="20"/>
+</odoo>
