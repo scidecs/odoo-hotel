@@ -46,15 +46,17 @@ class TestAccess(HotelCommon):
         payment = self.env["account.payment"].create({
             "payment_type": "outbound", "partner_type": "supplier", "partner_id": self.partner_a.id, "amount": 5,
             "journal_id": self.company_data["default_journal_bank"].id})
-        # sudo: company_data is read by an administrator, who must not decide here which journals exist.
-        journals = self.env["account.journal"].sudo().search([
-            ("company_id", "=", self.company.id), ("type", "in", ("purchase", "general"))]).sudo(False)
-        self.assertEqual(set(journals.sudo().mapped("type")), {"purchase", "general"})
-        return [*journals, payment, bill, *bill.line_ids]
+        return [payment, bill, *bill.line_ids]
+
+    def _other_journals(self):
+        journals = self.env["account.journal"].search([
+            ("company_id", "=", self.company.id), ("type", "in", ("purchase", "general"))])
+        self.assertEqual(set(journals.mapped("type")), {"purchase", "general"})
+        return journals
 
     def test_accountant_with_front_desk_role(self):
         """The front desk role takes nothing away from someone who also does the accounts."""
-        records = self._other_accounting()
+        records = [*self._other_journals(), *self._other_accounting()]
         for role in ("account.group_account_invoice", "account.group_account_readonly"):
             user = self._user("hotel_" + role.split("_")[-1], "scidecs_hotel.group_hotel_frontdesk," + role)
             for record in records:
@@ -68,6 +70,26 @@ class TestAccess(HotelCommon):
                 self.assertFalse(self.env[record._name].with_user(self.desk).search([("id", "=", record.id)]))
                 with self.assertRaises(AccessError), mute_logger("odoo.addons.base.models.ir_rule", "odoo.addons.base.models.ir_access"):
                     record.with_user(self.desk).read(["display_name"])
+
+    def test_front_desk_journals(self):
+        """Purchase and sales staff need every journal, so the front desk role doesn't hide any.
+        What a receptionist can pick as "Paid By" is limited in the wizards."""
+        journals = self._other_journals()
+        self.assertEqual(self.env["account.journal"].with_user(self.desk).search([("id", "in", journals.ids)]), journals)
+        journals.with_user(self.desk).read(["display_name", "type"])
+        booking = self.book(0, 2, self.r101, user=self.desk)
+        booking.action_check_in()
+        wizards = [
+            self.env["hotel.payment"].with_user(self.desk).new({"folio_id": booking._get_folio().id}),
+            self.env["hotel.checkout"].with_user(self.desk).new({"reservation_id": booking.id})]
+        for wizard in wizards:
+            offered = wizard.journal_ids
+            self.assertIn(self.cash.id, offered.ids)
+            self.assertLessEqual(set(offered.mapped("type")), {"cash", "bank", "credit"})
+            self.assertEqual(offered.company_id, self.company)
+        for journal in journals:
+            with self.assertRaises(UserError):
+                booking._get_folio().with_user(self.desk)._register_payment(100, journal.sudo())
 
     def test_front_desk_limits(self):
         booking = self.book(0, 2, self.r101, user=self.desk)
