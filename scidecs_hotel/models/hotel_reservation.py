@@ -55,7 +55,7 @@ class HotelReservation(models.Model):
     state = fields.Selection(
         [("confirmed", "Confirmed"), ("checked_in", "In house"), ("checked_out", "Checked out"),
          ("cancelled", "Cancelled"), ("no_show", "No-show")],
-        default="confirmed", required=True, readonly=True, tracking=True, copy=False, index=True)
+        default="confirmed", string="Status", required=True, readonly=True, tracking=True, copy=False, index=True)
     actual_checkin = fields.Datetime(string="Checked In At", readonly=True, copy=False)
     actual_checkout = fields.Datetime(string="Checked Out At", readonly=True, copy=False)
     folio_ids = fields.One2many("hotel.folio", "reservation_id", string="Folios", copy=False)

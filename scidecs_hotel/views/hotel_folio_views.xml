@@ -62,7 +62,7 @@
                         </page>
                         <page string="Payments" name="payments">
                             <field name="payment_ids">
-                                <list><field name="date"/><field name="name"/><field name="journal_id"/><field name="payment_type"/><field name="memo"/><field name="amount"/><field name="state"/><field name="currency_id" column_invisible="1"/></list>
+                                <list><field name="date"/><field name="name"/><field name="journal_id"/><field name="payment_type"/><field name="memo"/><field name="amount"/><field name="state" string="Status"/><field name="currency_id" column_invisible="1"/></list>
                             </field>
                         </page>
                     </notebook>
@@ -126,8 +126,8 @@
         <field name="model">hotel.day.close</field>
         <field name="arch" type="xml">
             <list create="false">
-                <field name="date"/><field name="rooms_total" optional="hide"/><field name="rooms_blocked" optional="hide"/><field name="rooms_sold"/><field name="occupancy"/><field name="revenue" sum="Revenue"/><field name="adr"/><field name="revpar"/>
-                <field name="arrivals" optional="show"/><field name="departures" optional="show"/><field name="no_shows" optional="show"/>
+                <field name="date"/><field name="rooms_total" optional="hide" invisible="state != 'done'"/><field name="rooms_blocked" width="110px" optional="hide" invisible="state != 'done'"/><field name="rooms_sold" string="Sold" invisible="state != 'done'"/><field name="occupancy" invisible="state != 'done'"/><field name="revenue" sum="Revenue" invisible="state != 'done'"/><field name="adr" invisible="state != 'done'"/><field name="revpar" invisible="state != 'done'"/>
+                <field name="arrivals" optional="show" invisible="state != 'done'"/><field name="departures" width="100px" optional="show" invisible="state != 'done'"/><field name="no_shows" optional="show" invisible="state != 'done'"/>
                 <field name="run_by" optional="hide"/><field name="state" widget="badge" decoration-success="state == 'done'"/><field name="currency_id" column_invisible="1"/>
             </list>
         </field>
@@ -150,7 +150,7 @@
                     <group>
                         <group string="Before You Run">
                             <field name="pending_charges"/>
-                            <field name="mark_no_show" invisible="not pending_arrival_ids"/>
+                            <field name="mark_no_show" string="No-show if Not Arrived" invisible="not pending_arrival_ids"/>
                         </group>
                         <group string="Result" invisible="state != 'done'">
                             <field name="charges_posted"/><field name="run_at"/><field name="run_by"/>
@@ -192,10 +192,12 @@
                 <sheet>
                     <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/>
                     <group>
-                        <group><field name="date_from"/><field name="date_to"/><field name="room_type_id" options="{'no_create': True, 'no_open': True}" placeholder="All"/></group>
+                        <group><field name="date_from"/><field name="date_to"/></group>
+                        <group><field name="room_type_id" options="{'no_create': True, 'no_open': True}" placeholder="All"/></group>
+                    </group>
+                    <group>
                         <group><field name="rooms_available"/><field name="rooms_sold"/><field name="occupancy"/></group>
-                        <group><field name="revenue"/></group>
-                        <group><field name="adr"/><field name="revpar"/></group>
+                        <group><field name="revenue"/><field name="adr"/><field name="revpar"/></group>
                     </group>
                     <div class="text-muted small mb-2">
                         Available = rooms - out of order. Occupancy = sold / available. ADR = room revenue / sold. RevPAR = room revenue / available.
@@ -215,7 +217,7 @@
                 <p>One line per room type and floor. Change the examples to match your hotel; you can add more later.</p>
                 <field name="line_ids">
                     <list editable="bottom">
-                        <field name="type_name"/><field name="price"/><field name="guests"/><field name="extra_beds"/><field name="first_number"/><field name="count"/><field name="floor"/><field name="currency_id" column_invisible="1"/>
+                        <field name="type_name"/><field name="price" width="110px"/><field name="guests" width="125px"/><field name="extra_beds" string="Extra Guests" width="110px"/><field name="first_number" width="125px"/><field name="count" string="Rooms" width="75px"/><field name="floor" width="100px"/><field name="currency_id" column_invisible="1"/>
                     </list>
                 </field>
                 <footer><button name="action_create" string="Create Rooms" type="object" class="btn-primary"/><button string="Discard" special="cancel" class="btn-secondary"/></footer>
