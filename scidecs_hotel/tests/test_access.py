@@ -46,7 +46,10 @@ class TestAccess(HotelCommon):
         payment = self.env["account.payment"].create({
             "payment_type": "outbound", "partner_type": "supplier", "partner_id": self.partner_a.id, "amount": 5,
             "journal_id": self.company_data["default_journal_bank"].id})
-        journals = self.company_data["default_journal_purchase"] | self.company_data["default_journal_misc"]
+        # sudo: company_data is read by an administrator, who must not decide here which journals exist.
+        journals = self.env["account.journal"].sudo().search([
+            ("company_id", "=", self.company.id), ("type", "in", ("purchase", "general"))]).sudo(False)
+        self.assertEqual(set(journals.sudo().mapped("type")), {"purchase", "general"})
         return [*journals, payment, bill, *bill.line_ids]
 
     def test_accountant_with_front_desk_role(self):
