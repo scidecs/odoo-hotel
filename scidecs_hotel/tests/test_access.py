@@ -103,8 +103,9 @@ class TestAccess(HotelCommon):
     def test_id_number_is_restricted(self):
         self.guest.write({"id_type": "passport", "id_number": "AB1234567"})
         views = self.env["hotel.guest"].with_user(self.desk).get_views([(False, "list"), (False, "form")])
-        self.assertNotIn('name="id_number"', views["views"]["list"]["arch"])
-        self.assertIn('name="id_number_masked"', views["views"]["list"]["arch"])
+        arch = next(view["arch"] for kind, view in views["views"].items() if kind != "form")  # "tree" on Odoo 17
+        self.assertNotIn('name="id_number"', arch)
+        self.assertIn('name="id_number_masked"', arch)
         card = self.env["ir.actions.report"].with_user(self.desk)._render_qweb_html(
             "scidecs_hotel.registration_card", self.book(0, 1, self.r101).ids)[0].decode()
         self.assertNotIn("AB1234567", card)

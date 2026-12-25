@@ -31,7 +31,7 @@
                 <sheet>
                     <field name="currency_id" invisible="1"/><field name="company_id" invisible="1"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="fa-pencil-square-o" invisible="not invoice_id">
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" invisible="not invoice_id">
                             <div class="o_stat_info"><span class="o_stat_text">Invoice</span></div>
                         </button>
                     </div>

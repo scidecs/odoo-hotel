@@ -6,9 +6,9 @@
                 <div class="o_hotel_top d-flex flex-wrap align-items-center gap-2 p-2 border-bottom">
                     <button class="btn btn-primary" t-if="this.state.data.types.length" t-on-click="() => this.newBooking()">New Booking</button>
                     <div class="btn-group" role="group" aria-label="Dates">
-                        <button class="btn btn-secondary" title="Earlier" aria-label="Earlier" t-on-click="() => this.shift(-7)"><i class="fa fa-chevron-left"/></button>
+                        <button class="btn btn-secondary" title="Earlier" aria-label="Earlier" t-on-click="() => this.shift(-7)"><span class="o_hotel_glyph">&#8249;</span></button>
                         <button class="btn btn-secondary" t-on-click="() => this.goToday()">Today</button>
-                        <button class="btn btn-secondary" title="Later" aria-label="Later" t-on-click="() => this.shift(7)"><i class="fa fa-chevron-right"/></button>
+                        <button class="btn btn-secondary" title="Later" aria-label="Later" t-on-click="() => this.shift(7)"><span class="o_hotel_glyph">&#8250;</span></button>
                     </div>
                     <input type="date" class="form-control w-auto" aria-label="Go to date" t-att-value="this.state.data.start" t-on-change="(ev) => this.goTo(ev)"/>
                     <div class="btn-group d-none d-md-inline-flex" role="group" aria-label="Number of days">
@@ -26,7 +26,7 @@
                 </div>
 
                 <div t-if="!this.state.data.types.length" class="m-auto text-center p-4" style="max-width: 520px;">
-                    <i class="fa fa-bed fa-3x text-muted mb-3"/>
+                    <img src="/scidecs_hotel/static/description/icon.png" alt="" class="mb-3 mx-auto d-block" style="width: 72px;"/>
                     <h2>Set up your rooms first</h2>
                     <t t-if="this.state.data.manager">
                         <p class="text-muted">Tell the app your room types, prices and room numbers. It takes about a minute, and then you can book from this board.</p>
@@ -49,7 +49,7 @@
                     <t t-foreach="this.state.data.types" t-as="type" t-key="type.id">
                         <div class="o_hotel_row o_hotel_type">
                             <button class="o_hotel_name btn btn-link text-start" t-on-click="() => this.toggle(type.id)">
-                                <i class="fa me-1" t-att-class="this.state.closed[type.id] ? 'fa-caret-right' : 'fa-caret-down'"/><t t-out="type.name"/>
+                                <span class="o_hotel_caret" t-out="this.state.closed[type.id] ? '▸' : '▾'"/><t t-out="type.name"/>
                             </button>
                             <div class="o_hotel_days" t-att-style="this.columns">
                                 <t t-foreach="type.free" t-as="free" t-key="free_index">
@@ -80,7 +80,7 @@
                                                     t-attf-aria-label="Book room {{room.name}} on {{day.date}}" t-on-click="() => this.newBooking(day.date, room, type.id)"/>
                                         </t>
                                         <t t-foreach="room.bars" t-as="bar" t-key="bar.key">
-                                            <button class="o_hotel_bar" t-attf-class="o_hotel_{{bar.css}}" t-att-style="this.barStyle(bar)" t-att-title="bar.tip" t-on-click="() => this.openBar(bar)"><i t-if="bar.vip" class="fa fa-star me-1"/><t t-out="bar.label"/></button>
+                                            <button class="o_hotel_bar" t-attf-class="o_hotel_{{bar.css}}" t-att-style="this.barStyle(bar)" t-att-title="bar.tip" t-on-click="() => this.openBar(bar)"><span t-if="bar.vip" class="me-1">★</span><t t-out="bar.label"/></button>
                                         </t>
                                     </div>
                                 </div>

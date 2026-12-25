@@ -27,3 +27,7 @@
     .o_hotel_hk_cleaning { background: #e9a62b; }
     .o_hotel_hk_clean, .o_hotel_hk_inspected { background: #1f9d55; }
 }
+
+// Plain characters: Odoo 20 has another icon font than Odoo 17 to 19.
+.o_hotel_glyph { font-size: 1.4em; line-height: 0.8; }
+.o_hotel_caret { display: inline-block; width: 1em; }

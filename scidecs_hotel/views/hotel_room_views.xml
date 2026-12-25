@@ -210,7 +210,7 @@
         <field name="arch" type="xml">
             <list>
                 <field name="room_id"/><field name="date_from"/><field name="date_to"/><field name="reason"/>
-                <button name="action_back_in_service" string="Back in Service" type="object" icon="fa-check"/>
+                <button name="action_back_in_service" string="Back in Service" type="object" class="btn-link"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
         </field>

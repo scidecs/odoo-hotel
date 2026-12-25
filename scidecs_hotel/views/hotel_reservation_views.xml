@@ -26,8 +26,8 @@
                 <field name="group_id" optional="hide"/>
                 <field name="source" optional="hide"/>
                 <field name="state" widget="badge" decoration-info="state == 'confirmed'" decoration-success="state == 'checked_in'" decoration-muted="state in ('checked_out', 'cancelled', 'no_show')"/>
-                <button name="action_check_in" string="Check In" type="object" icon="fa-sign-in" invisible="state != 'confirmed'"/>
-                <button name="action_check_out" string="Check Out" type="object" icon="fa-sign-out" invisible="state != 'checked_in'"/>
+                <button name="action_check_in" string="Check In" type="object" class="btn-link" invisible="state != 'confirmed'"/>
+                <button name="action_check_out" string="Check Out" type="object" class="btn-link" invisible="state != 'checked_in'"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
         </field>
@@ -65,7 +65,7 @@
                     <field name="currency_id" invisible="1"/>
                     <field name="free_room_ids" invisible="1"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_folio" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not id">
+                        <button name="action_open_folio" type="object" class="oe_stat_button" invisible="not id">
                             <div class="o_stat_info"><span class="o_stat_value"><field name="balance"/></span><span class="o_stat_text">Folio Balance</span></div>
                         </button>
                     </div>
@@ -365,7 +365,7 @@
                 <sheet>
                     <field name="company_id" invisible="1"/>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_folio" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not single_bill or not id">
+                        <button name="action_open_folio" type="object" class="oe_stat_button" invisible="not single_bill or not id">
                             <div class="o_stat_info"><span class="o_stat_text">Group Folio</span></div>
                         </button>
                     </div>
