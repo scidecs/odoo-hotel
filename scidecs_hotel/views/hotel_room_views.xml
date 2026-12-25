@@ -298,7 +298,7 @@
                             <field name="name" placeholder="e.g. Winter season"/>
                             <field name="room_type_id" options="{'no_create': True}" placeholder="All"/>
                             <field name="date_from"/><field name="date_to"/>
-                            <field name="mon"/><field name="tue"/><field name="wed"/><field name="thu"/><field name="fri"/><field name="sat"/><field name="sun"/>
+                            <field name="mon" string="Mo"/><field name="tue" string="Tu"/><field name="wed" string="We"/><field name="thu" string="Th"/><field name="fri" string="Fr"/><field name="sat" string="Sa"/><field name="sun" string="Su"/>
                             <field name="price"/>
                             <field name="own_extra" optional="show"/>
                             <field name="extra_adult" readonly="not own_extra" optional="show"/>
