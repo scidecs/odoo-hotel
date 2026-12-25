@@ -10,9 +10,9 @@
             <list decoration-danger="is_late" decoration-muted="state in ('cancelled', 'no_show')">
                 <field name="is_late" column_invisible="1"/>
                 <field name="currency_id" column_invisible="1"/>
-                <field name="name"/>
+                <field name="name" string="Booking"/>
                 <field name="guest_id"/>
-                <field name="guest_phone" optional="show"/>
+                <field name="guest_phone" optional="hide"/>
                 <field name="room_id"/>
                 <field name="room_type_id" optional="show"/>
                 <field name="room_status" optional="hide"/>
@@ -84,8 +84,8 @@
                             <field name="guest_id" context="{'default_company_id': company_id}"/>
                             <field name="guest_phone" widget="phone"/>
                             <label for="adults" string="Guests"/>
-                            <div class="o_row"><field name="adults" class="oe_inline" readonly="state not in ('confirmed', 'checked_in')"/> adults,
-                                <field name="children" class="oe_inline" readonly="state not in ('confirmed', 'checked_in')"/> children</div>
+                            <div class="o_row"><field name="adults" class="oe_inline o_hotel_count_input" readonly="state not in ('confirmed', 'checked_in')"/> adults,
+                                <field name="children" class="oe_inline o_hotel_count_input" readonly="state not in ('confirmed', 'checked_in')"/> children</div>
                             <field name="group_id" invisible="not group_id" readonly="1"/>
                             <field name="source"/>
                             <field name="source_ref" invisible="source not in ('agent', 'company', 'website', 'other')"/>
@@ -109,7 +109,7 @@
                                     <field name="room_id"/>
                                     <field name="price" readonly="posted" sum="Total"/>
                                     <field name="price_untaxed" sum="Before Tax"/>
-                                    <field name="price_manual"/>
+                                    <field name="price_manual" string="Set by Hand" width="110px"/>
                                     <field name="posted"/>
                                     <field name="released" optional="hide"/>
                                     <field name="currency_id" column_invisible="1"/>
@@ -175,7 +175,7 @@
                         <div><field name="room_id" options="{'no_create': True, 'no_open': True}" placeholder="Choose at check-in" class="oe_inline"/>
                             <span class="text-muted ms-2"><field name="free_count" class="oe_inline"/> free</span></div>
                         <label for="adults" string="Guests"/>
-                        <div class="o_row"><field name="adults" class="oe_inline"/> adults, <field name="children" class="oe_inline"/> children</div>
+                        <div class="o_row"><field name="adults" class="oe_inline o_hotel_count_input"/> adults, <field name="children" class="oe_inline o_hotel_count_input"/> children</div>
                     </group>
                     <group>
                         <field name="guest_phone" placeholder="Fills in a returning guest"/>
@@ -271,8 +271,8 @@
         <field name="arch" type="xml">
             <list decoration-danger="do_not_rent">
                 <field name="name"/><field name="phone"/><field name="email"/><field name="nationality_id" optional="show"/>
-                <field name="id_number_masked"/><field name="stay_count"/><field name="last_checkout"/>
-                <field name="vip" widget="boolean_toggle" readonly="1"/><field name="do_not_rent" optional="hide"/>
+                <field name="id_number_masked"/><field name="stay_count"/><field name="last_checkout" string="Last Stay"/>
+                <field name="vip"/><field name="do_not_rent" optional="hide"/>
             </list>
         </field>
     </record>
@@ -318,7 +318,7 @@
                     <notebook>
                         <page string="Stays" name="stays">
                             <field name="reservation_ids" readonly="1">
-                                <list><field name="name"/><field name="checkin_date"/><field name="checkout_date"/><field name="room_id"/><field name="state"/></list>
+                                <list><field name="name"/><field name="checkin_date"/><field name="checkout_date"/><field name="room_id"/><field name="state" widget="badge" decoration-info="state == 'confirmed'" decoration-success="state == 'checked_in'" decoration-muted="state in ('checked_out', 'cancelled', 'no_show')"/></list>
                             </field>
                         </page>
                     </notebook>
@@ -349,7 +349,7 @@
         <field name="name">hotel.group.list</field>
         <field name="model">hotel.group</field>
         <field name="arch" type="xml">
-            <list><field name="name"/><field name="guest_id"/><field name="checkin_date"/><field name="checkout_date"/><field name="room_count"/><field name="in_house_count"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
+            <list><field name="name"/><field name="guest_id"/><field name="checkin_date"/><field name="checkout_date"/><field name="room_count" string="Rooms"/><field name="in_house_count"/><field name="company_id" groups="base.group_multi_company" optional="hide"/></list>
         </field>
     </record>
     <record id="view_hotel_group_form" model="ir.ui.view">
@@ -378,7 +378,7 @@
                     <p class="text-muted">These dates are used for the rooms you add next. Each room can still have its own dates and guest.</p>
                     <field name="reservation_ids" readonly="1">
                         <list decoration-muted="state in ('cancelled', 'no_show')">
-                            <field name="name"/><field name="guest_id"/><field name="room_id"/><field name="room_type_id"/><field name="checkin_date"/><field name="checkout_date"/><field name="amount_room" sum="Total"/><field name="state" widget="badge"/>
+                            <field name="name"/><field name="guest_id"/><field name="room_id"/><field name="room_type_id"/><field name="checkin_date"/><field name="checkout_date"/><field name="amount_room" sum="Total"/><field name="state" widget="badge" decoration-info="state == 'confirmed'" decoration-success="state == 'checked_in'" decoration-muted="state in ('checked_out', 'cancelled', 'no_show')"/>
                             <field name="currency_id" column_invisible="1"/>
                         </list>
                     </field>
