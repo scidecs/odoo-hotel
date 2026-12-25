@@ -31,6 +31,7 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <field name="company_id" invisible="1"/>
                     <field name="active" invisible="1"/>
                     <field name="currency_id" invisible="1"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
@@ -103,6 +104,7 @@
                     <field name="hk_state" widget="statusbar" options="{'clickable': '1'}"/>
                 </header>
                 <sheet>
+                    <field name="company_id" invisible="1"/>
                     <field name="active" invisible="1"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
                     <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="101" readonly="context.get('hotel_hk')"/></h1></div>
@@ -145,13 +147,13 @@
                                 <field name="name" class="fw-bold fs-3"/>
                                 <field name="occupancy" widget="badge" decoration-success="occupancy == 'vacant'" decoration-info="occupancy in ('occupied', 'arriving')" decoration-warning="occupancy == 'departing'" decoration-muted="occupancy == 'blocked'"/>
                             </div>
-                            <div class="text-muted"><field name="room_type_id"/> <field name="floor_id"/></div>
+                            <div class="text-muted"><field name="room_type_id"/><t t-if="record.floor_id.raw_value"> &#8226; <field name="floor_id"/></t></div>
                             <field name="hk_note" class="text-warning-emphasis"/>
                             <footer class="pt-1">
                                 <button name="action_hk_next" type="object" class="btn btn-sm btn-secondary">
                                     <t t-if="record.hk_state.raw_value == 'dirty'">Start cleaning</t>
-                                    <t t-elif="record.hk_state.raw_value == 'cleaning'">Clean</t>
-                                    <t t-elif="record.hk_state.raw_value == 'clean'">Inspected</t>
+                                    <t t-elif="record.hk_state.raw_value == 'cleaning'">Mark clean</t>
+                                    <t t-elif="record.hk_state.raw_value == 'clean'">Mark inspected</t>
                                     <t t-else="">Mark dirty</t>
                                 </button>
                                 <field name="hk_user_id" widget="many2one_avatar_user" class="ms-auto"/>
@@ -218,6 +220,7 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <field name="company_id" invisible="1"/>
                     <group>
                         <group><field name="room_id" options="{'no_create': True}"/><field name="reason" placeholder="e.g. Air conditioner repair"/></group>
                         <group><field name="date_from"/><field name="date_to"/></group>
@@ -260,7 +263,7 @@
                 <field name="price_from"/><field name="price_to"/>
                 <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}"/>
                 <field name="company_id" groups="base.group_multi_company"/>
-                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" column_invisible="1"/><field name="currency_id" column_invisible="1"/>
             </list>
         </field>
     </record>

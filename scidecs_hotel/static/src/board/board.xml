@@ -72,7 +72,7 @@
                                 <div class="o_hotel_row">
                                     <div class="o_hotel_name">
                                         <span class="o_hotel_dot" t-attf-class="o_hotel_hk_{{room.hk}}" t-att-title="room.hk"/>
-                                        <b t-out="room.name"/> <small class="text-muted" t-if="room.floor">Floor <t t-out="room.floor"/></small>
+                                        <b t-out="room.name"/> <small class="text-muted" t-if="room.floor"><t t-out="room.floor"/></small>
                                     </div>
                                     <div class="o_hotel_days" t-att-style="this.columns">
                                         <t t-foreach="this.state.data.days" t-as="day" t-key="day.date">

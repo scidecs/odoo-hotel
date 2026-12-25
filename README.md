@@ -75,7 +75,7 @@ Files that someone attaches to a guest are not covered by the erasing.
 
 ## Development
 
-The source tree is in Odoo 19 form. `python3 scripts/make_series.py <18|19|20> <dest>` writes the version for one Odoo series.
+The source tree is in Odoo 19 form. `python3 scripts/make_series.py <17|18|19|20> <dest>` writes the version for one Odoo series.
 
 ## Usage reporting and update alerts
 

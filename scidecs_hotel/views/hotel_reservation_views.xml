@@ -59,6 +59,7 @@
                     The room is not clean yet.
                 </div>
                 <sheet>
+                    <field name="company_id" invisible="1"/>
                     <field name="is_late" invisible="1"/>
                     <field name="room_status" invisible="1"/>
                     <field name="currency_id" invisible="1"/>
@@ -286,6 +287,7 @@
                 </header>
                 <sheet>
                     <field name="active" invisible="1"/>
+                    <field name="company_id" invisible="1"/><field name="do_not_rent" invisible="1"/><field name="id_number_masked" invisible="1"/>
                     <widget name="web_ribbon" title="Do Not Rent" bg_color="text-bg-danger" invisible="not do_not_rent"/>
                     <widget name="web_ribbon" title="VIP" bg_color="text-bg-warning" invisible="not vip or do_not_rent"/>
                     <div class="oe_title"><label for="name"/><h1><field name="name" required="1" placeholder="Guest name"/></h1></div>
@@ -361,6 +363,7 @@
                     <button name="action_cancel_all" string="Cancel All" type="object" invisible="not room_count" confirm="Cancel every room of this group that has not arrived?"/>
                 </header>
                 <sheet>
+                    <field name="company_id" invisible="1"/>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_open_folio" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not single_bill or not id">
                             <div class="o_stat_info"><span class="o_stat_text">Group Folio</span></div>

@@ -439,7 +439,7 @@
         <field name="date_from" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
         <field name="date_to" eval="(DateTime.today() + relativedelta(days=3)).strftime('%Y-%m-%d')"/>
     </record>
-    <function model="hotel.reservation" name="action_check_in" eval="[[ref('demo_booking_0'), ref('demo_booking_1'), ref('demo_booking_2'), ref('demo_booking_3'), ref('demo_booking_4'), ref('demo_booking_5')]]"/>
+    <function model="hotel.reservation" name="action_check_in" context="{'hotel_demo': True}" eval="[[ref('demo_booking_0'), ref('demo_booking_1'), ref('demo_booking_2'), ref('demo_booking_3'), ref('demo_booking_4'), ref('demo_booking_5')]]"/>
     <record id="demo_close_2" model="hotel.day.close">
         <field name="date" eval="(DateTime.today() + relativedelta(days=-2)).strftime('%Y-%m-%d')"/>
     </record>

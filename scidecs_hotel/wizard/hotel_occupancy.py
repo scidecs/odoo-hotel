@@ -25,6 +25,11 @@ class HotelOccupancy(models.TransientModel):
     adr = fields.Monetary(string="ADR", readonly=True)
     revpar = fields.Monetary(string="RevPAR", readonly=True)
 
+    @api.depends("date_from", "date_to")
+    def _compute_display_name(self):
+        for rec in self:
+            rec.display_name = self.env._("Occupancy, ADR and RevPAR")
+
     @api.model
     def action_open(self):
         report = self.create({})

@@ -295,7 +295,7 @@ class HotelReservation(models.Model):
                 raise UserError(self.env._(
                     "%(guest)s arrives on %(day)s. Change the arrival date first to check in early.",
                     guest=rec.guest_id.name, day=rec.checkin_date.strftime("%d %b %Y")))
-            if rec.checkout_date <= today:
+            if rec.checkout_date <= today and not self.env.context.get("hotel_demo"):
                 raise UserError(self.env._("This booking ended on %s. Change its departure date first.",
                                            rec.checkout_date.strftime("%d %b %Y")))
             if prop.require_id and not (rec.guest_id.id_type and rec.guest_id.id_number):
