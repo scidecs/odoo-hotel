@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="report_registration_card" model="ir.actions.report">
+        <field name="name">Registration Card</field><field name="model">hotel.reservation</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_hotel.registration_card</field>
+        <field name="binding_model_id" ref="model_hotel_reservation"/>
+    </record>
+    <record id="report_folio" model="ir.actions.report">
+        <field name="name">Guest Folio</field><field name="model">hotel.folio</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_hotel.folio_document</field>
+        <field name="binding_model_id" ref="model_hotel_folio"/>
+    </record>
+    <record id="report_day_close" model="ir.actions.report">
+        <field name="name">End of Day</field><field name="model">hotel.day.close</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_hotel.day_close_document</field>
+    </record>
+    <record id="report_occupancy" model="ir.actions.report">
+        <field name="name">Occupancy</field><field name="model">hotel.occupancy</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">scidecs_hotel.occupancy_document</field>
+    </record>
+
+    <template id="registration_card">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+            <t t-set="prop" t-value="o.env['hotel.property']._get(o.company_id)"/>
+            <div class="page">
+                <h2>Guest Registration Card</h2>
+                <table class="table table-sm table-bordered">
+                    <tr><th width="25%">Booking</th><td><span t-field="o.name"/></td><th width="20%">Room</th><td><span t-field="o.room_id"/> <span t-field="o.room_type_id"/></td></tr>
+                    <tr><th>Guest</th><td><span t-field="o.guest_id.name"/></td><th>Phone</th><td><span t-field="o.guest_id.phone"/></td></tr>
+                    <tr><th>Address</th><td colspan="3"><span t-field="o.guest_id.street"/> <span t-field="o.guest_id.city"/> <span t-field="o.guest_id.state_id"/> <span t-field="o.guest_id.zip"/> <span t-field="o.guest_id.country_id"/></td></tr>
+                    <tr><th>Nationality</th><td><span t-field="o.guest_id.nationality_id"/></td><th>ID</th><td><span t-field="o.guest_id.id_type"/> <span t-field="o.guest_id.id_number_masked"/></td></tr>
+                    <tr><th>Arrival</th><td><span t-field="o.checkin_date"/>, from <span t-out="prop.checkin_time" t-options="{'widget': 'float_time'}"/></td>
+                        <th>Departure</th><td><span t-field="o.checkout_date"/>, by <span t-out="prop.checkout_time" t-options="{'widget': 'float_time'}"/></td></tr>
+                    <tr><th>Guests</th><td><span t-field="o.adults"/> adults, <span t-field="o.children"/> children</td><th>Nights</th><td><span t-field="o.nights"/></td></tr>
+                    <tr><th>Price</th><td colspan="3"><span t-field="o.price_summary"/></td></tr>
+                </table>
+                <p t-out="prop.card_text"/>
+                <div class="row mt-5 pt-4"><div class="col-6">Guest signature: ______________________</div><div class="col-6">Front desk: ______________________</div></div>
+            </div>
+        </t></t></t>
+    </template>
+    <template id="folio_document">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+            <div class="page">
+                <h2>Guest Folio <span t-field="o.name"/></h2>
+                <p>Bill to: <b t-field="o.partner_id"/><br/>Guest: <span t-field="o.guest_id.name"/>
+                    <t t-if="o.reservation_id"><br/>Stay: <span t-field="o.reservation_id.name"/>, room <span t-field="o.room_id"/>, <span t-field="o.reservation_id.checkin_date"/> - <span t-field="o.reservation_id.checkout_date"/></t></p>
+                <table class="table table-sm">
+                    <thead><tr><th>Date</th><th>Description</th><th class="text-end">Qty</th><th class="text-end">Price</th><th>Taxes</th><th class="text-end">Amount</th></tr></thead>
+                    <tbody><tr t-foreach="o.line_ids.sorted(lambda l: (l.date, l.id))" t-as="line">
+                        <td><span t-field="line.date"/></td><td><span t-field="line.name"/></td><td class="text-end"><span t-field="line.quantity"/></td><td class="text-end"><span t-field="line.price_unit"/></td>
+                        <td><span t-out="', '.join(line.tax_ids.mapped('name'))"/></td><td class="text-end"><span t-field="line.price_total"/></td></tr></tbody>
+                </table>
+                <table class="table table-sm w-50 ms-auto">
+                    <tr><td>Before tax</td><td class="text-end"><span t-field="o.amount_untaxed"/></td></tr><tr><td>Tax</td><td class="text-end"><span t-field="o.amount_tax"/></td></tr>
+                    <tr><td><b>Total</b></td><td class="text-end"><b t-field="o.amount_total"/></td></tr><tr><td>Paid</td><td class="text-end"><span t-field="o.amount_paid"/></td></tr>
+                    <tr><td><b>Balance due</b></td><td class="text-end"><b t-field="o.balance"/></td></tr>
+                </table>
+                <p class="text-muted">This is a statement of the guest's account, not a tax invoice.<t t-if="o.invoice_id"> Invoice: <span t-field="o.invoice_id.name"/></t></p>
+            </div>
+        </t></t></t>
+    </template>
+    <template id="day_close_document">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+            <t t-set="Booking" t-value="o.env['hotel.reservation']"/><t t-set="base" t-value="[('company_id', '=', o.company_id.id)]"/>
+            <div class="page">
+                <h2>End of Day, night of <span t-field="o.date"/></h2>
+                <table class="table table-sm table-bordered">
+                    <tr><th>Rooms</th><td><span t-field="o.rooms_total"/></td><th>Out of order</th><td><span t-field="o.rooms_blocked"/></td><th>Sold</th><td><span t-field="o.rooms_sold"/></td></tr>
+                    <tr><th>Occupancy %</th><td><span t-field="o.occupancy"/></td><th>Room revenue</th><td><span t-field="o.revenue"/></td><th>ADR / RevPAR</th><td><span t-field="o.adr"/> / <span t-field="o.revpar"/></td></tr>
+                </table>
+                <t t-foreach="[('Arrivals', [('checkin_date', '=', o.date), ('state', 'in', ('checked_in', 'checked_out'))]), ('Departures', [('checkout_date', '=', o.date), ('state', '=', 'checked_out')]), ('Slept in the hotel', [('checkin_date', '&lt;=', o.date), ('checkout_date', '&gt;', o.date), ('state', 'in', ('checked_in', 'checked_out'))]), ('No-shows', [('checkin_date', '=', o.date), ('state', '=', 'no_show')])]" t-as="part">
+                    <t t-set="rows" t-value="Booking.search(base + part[1], order='room_id, id')"/>
+                    <h4><span t-out="part[0]"/> (<span t-out="len(rows)"/>)</h4>
+                    <table class="table table-sm" t-if="rows"><tr t-foreach="rows" t-as="r"><td width="15%"><span t-field="r.room_id"/></td><td width="20%"><span t-field="r.name"/></td><td><span t-field="r.guest_id.name"/></td><td width="30%"><span t-field="r.checkin_date"/> - <span t-field="r.checkout_date"/></td></tr></table>
+                </t>
+                <p class="text-muted small">Occupancy = sold / (rooms - out of order). ADR = room revenue / sold. RevPAR = room revenue / (rooms - out of order). Revenue before tax, without extras.</p>
+            </div>
+        </t></t></t>
+    </template>
+    <template id="occupancy_document">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+            <div class="page">
+                <h2>Occupancy, ADR and RevPAR</h2>
+                <p><span t-field="o.date_from"/> - <span t-field="o.date_to"/><t t-if="o.room_type_id">, <span t-field="o.room_type_id"/></t></p>
+                <table class="table table-sm">
+                    <thead><tr><th>Night of</th><th class="text-end">Rooms</th><th class="text-end">Out of order</th><th class="text-end">Sold</th><th class="text-end">Occupancy %</th><th class="text-end">Room revenue</th><th class="text-end">ADR</th><th class="text-end">RevPAR</th></tr></thead>
+                    <tr t-foreach="o.line_ids" t-as="l"><td><span t-field="l.date"/></td><td class="text-end"><span t-field="l.rooms_total"/></td><td class="text-end"><span t-field="l.rooms_blocked"/></td><td class="text-end"><span t-field="l.rooms_sold"/></td><td class="text-end"><span t-field="l.occupancy"/></td><td class="text-end"><span t-field="l.revenue"/></td><td class="text-end"><span t-field="l.adr"/></td><td class="text-end"><span t-field="l.revpar"/></td></tr>
+                    <tr class="fw-bold"><td>Total</td><td class="text-end" colspan="2"><span t-field="o.rooms_available"/> available</td><td class="text-end"><span t-field="o.rooms_sold"/></td><td class="text-end"><span t-field="o.occupancy"/></td><td class="text-end"><span t-field="o.revenue"/></td><td class="text-end"><span t-field="o.adr"/></td><td class="text-end"><span t-field="o.revpar"/></td></tr>
+                </table>
+                <p class="text-muted small">Available = rooms - out of order. Occupancy = sold / available. ADR = room revenue / sold. RevPAR = room revenue / available. Revenue before tax, without extras. Past nights count guests who stayed; tonight and later also count confirmed bookings.</p>
+            </div>
+        </t></t></t>
+    </template>
+</odoo>

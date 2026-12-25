@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_hotel_reservation" model="ir.sequence">
+        <field name="name">Hotel Booking</field>
+        <field name="code">hotel.reservation</field>
+        <field name="prefix">BK</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_hotel_folio" model="ir.sequence">
+        <field name="name">Hotel Folio</field>
+        <field name="code">hotel.folio</field>
+        <field name="prefix">FO</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="product_room_charge" model="product.product">
+        <field name="name">Room Charge</field>
+        <field name="type">service</field>
+        <field name="list_price">0</field>
+        <field name="purchase_ok" eval="False"/>
+    </record>
+    <record id="amenity_ac" model="hotel.amenity"><field name="name">Air conditioning</field></record>
+    <record id="amenity_wifi" model="hotel.amenity"><field name="name">Wi-Fi</field></record>
+    <record id="amenity_tv" model="hotel.amenity"><field name="name">Television</field></record>
+    <record id="amenity_kettle" model="hotel.amenity"><field name="name">Tea and coffee maker</field></record>
+    <record id="amenity_balcony" model="hotel.amenity"><field name="name">Balcony</field></record>
+    <record id="cron_hotel_daily" model="ir.cron">
+        <field name="name">Hotel: automatic end of day and ID number retention</field>
+        <field name="model_id" ref="model_hotel_property"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_daily()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field><field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

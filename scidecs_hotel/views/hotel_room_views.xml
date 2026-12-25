@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_hotel_room_block_new" model="ir.actions.act_window">
+        <field name="name">Out of Order</field>
+        <field name="res_model">hotel.room.block</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <record id="view_hotel_room_type_list" model="ir.ui.view">
+        <field name="name">hotel.room.type.list</field>
+        <field name="model">hotel.room.type</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="room_count" string="Rooms"/>
+                <field name="base_occupancy"/>
+                <field name="max_occupancy"/>
+                <field name="price"/>
+                <field name="extra_adult" optional="show"/>
+                <field name="extra_child" optional="show"/>
+                <field name="tax_ids" widget="many2many_tags" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_hotel_room_type_form" model="ir.ui.view">
+        <field name="name">hotel.room.type.form</field>
+        <field name="model">hotel.room.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="company_id" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Deluxe Double"/></h1></div>
+                    <group>
+                        <group string="Guests">
+                            <field name="base_occupancy"/>
+                            <field name="max_occupancy"/>
+                            <field name="amenity_ids" widget="many2many_tags"/>
+                        </group>
+                        <group string="Price">
+                            <field name="price"/>
+                            <field name="extra_adult"/>
+                            <field name="extra_child"/>
+                            <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            <field name="product_id" options="{'no_create': True}"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Rooms" name="rooms">
+                            <field name="room_ids">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="floor_id"/>
+                                    <field name="hk_state"/>
+                                    <field name="company_id" column_invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hotel_room_type" model="ir.actions.act_window">
+        <field name="name">Room Types</field>
+        <field name="res_model">hotel.room.type</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add your first room type</p>
+            <p>For example Standard Double: price per night, how many guests are included and how many fit.</p></field>
+    </record>
+
+    <record id="view_hotel_room_list" model="ir.ui.view">
+        <field name="name">hotel.room.list</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <tree multi_edit="1">
+                <field name="company_id" column_invisible="1"/>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="room_type_id"/>
+                <field name="floor_id"/>
+                <field name="occupancy" widget="badge" decoration-success="occupancy == 'vacant'" decoration-info="occupancy in ('occupied', 'arriving')" decoration-warning="occupancy == 'departing'" decoration-muted="occupancy == 'blocked'"/>
+                <field name="hk_state" widget="badge" decoration-danger="hk_state == 'dirty'" decoration-warning="hk_state == 'cleaning'" decoration-success="hk_state in ('clean', 'inspected')"/>
+                <field name="hk_user_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_hotel_room_form" model="ir.ui.view">
+        <field name="name">hotel.room.form</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_mark_clean" string="Mark Clean" type="object" class="btn-primary" invisible="hk_state not in ('dirty', 'cleaning')"/>
+                    <button name="action_mark_dirty" string="Mark Dirty" type="object" invisible="hk_state == 'dirty'"/>
+                    <button name="%(action_hotel_room_block_new)d" string="Out of Order" type="action" context="{'default_room_id': id}" groups="scidecs_hotel.group_hotel_frontdesk"/>
+                    <field name="hk_state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <field name="company_id" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="101" readonly="context.get('hotel_hk')"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="room_type_id" readonly="context.get('hotel_hk')"/>
+                            <field name="floor_id" readonly="context.get('hotel_hk')"/>
+                            <field name="amenity_ids" widget="many2many_tags" readonly="context.get('hotel_hk')"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                        </group>
+                        <group>
+                            <field name="occupancy"/>
+                            <field name="hk_user_id"/>
+                            <field name="hk_note" placeholder="e.g. Replace bulb in bathroom"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Out-of-order Periods" name="blocks">
+                            <field name="block_ids" readonly="1">
+                                <tree><field name="date_from"/><field name="date_to"/><field name="reason"/></tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter"><field name="message_follower_ids"/><field name="activity_ids"/><field name="message_ids"/></div>
+            </form>
+        </field>
+    </record>
+    <record id="view_hotel_room_kanban" model="ir.ui.view">
+        <field name="name">hotel.room.kanban</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="hk_state" group_create="false" group_delete="false" group_edit="false" create="false" quick_create="false">
+                <field name="hk_state"/>
+                <field name="occupancy"/>
+                <templates>
+                    <t t-name="kanban-box"><div class="oe_kanban_global_click">
+                        <div class="oe_kanban_card d-flex flex-column w-100">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <field name="name" class="fw-bold fs-3"/>
+                                <field name="occupancy" widget="badge" decoration-success="occupancy == 'vacant'" decoration-info="occupancy in ('occupied', 'arriving')" decoration-warning="occupancy == 'departing'" decoration-muted="occupancy == 'blocked'"/>
+                            </div>
+                            <div class="text-muted"><field name="room_type_id"/><t t-if="record.floor_id.raw_value"> &#8226; <field name="floor_id"/></t></div>
+                            <field name="hk_note" class="text-warning-emphasis"/>
+                            <footer class="pt-1">
+                                <button name="action_hk_next" type="object" class="btn btn-sm btn-secondary">
+                                    <t t-if="record.hk_state.raw_value == 'dirty'">Start cleaning</t>
+                                    <t t-elif="record.hk_state.raw_value == 'cleaning'">Mark clean</t>
+                                    <t t-elif="record.hk_state.raw_value == 'clean'">Mark inspected</t>
+                                    <t t-else="">Mark dirty</t>
+                                </button>
+                                <field name="hk_user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                            </footer>
+                        </div>
+                    </div></t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_hotel_room_search" model="ir.ui.view">
+        <field name="name">hotel.room.search</field>
+        <field name="model">hotel.room</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="room_type_id"/>
+                <field name="floor_id"/>
+                <field name="hk_user_id"/>
+                <filter name="dirty" string="To Clean" domain="[('hk_state', 'in', ('dirty', 'cleaning'))]"/>
+                <filter name="ready" string="Ready" domain="[('hk_state', 'in', ('clean', 'inspected'))]"/>
+                <filter name="mine" string="My Rooms" domain="[('hk_user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="by_type" string="Room Type" context="{'group_by': 'room_type_id'}"/>
+                    <filter name="by_floor" string="Floor" context="{'group_by': 'floor_id'}"/>
+                    <filter name="by_hk" string="Housekeeping" context="{'group_by': 'hk_state'}"/>
+                    <filter name="by_cleaner" string="Cleaner" context="{'group_by': 'hk_user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_hotel_room" model="ir.actions.act_window">
+        <field name="name">Rooms</field>
+        <field name="res_model">hotel.room</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No rooms yet</p>
+            <p>Use Configuration, Set Up Rooms to create all rooms in one go.</p></field>
+    </record>
+    <record id="action_hotel_housekeeping" model="ir.actions.act_window">
+        <field name="name">Housekeeping</field>
+        <field name="res_model">hotel.room</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{'hotel_hk': True}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No rooms to clean</p>
+            <p>Rooms appear here by cleaning status. Drag a card or press its button when the status changes.</p></field>
+    </record>
+
+    <record id="view_hotel_room_block_list" model="ir.ui.view">
+        <field name="name">hotel.room.block.list</field>
+        <field name="model">hotel.room.block</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="room_id"/><field name="date_from"/><field name="date_to"/><field name="reason"/>
+                <button name="action_back_in_service" string="Back in Service" type="object" class="btn-link"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_hotel_room_block_form" model="ir.ui.view">
+        <field name="name">hotel.room.block.form</field>
+        <field name="model">hotel.room.block</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="company_id" invisible="1"/>
+                    <group>
+                        <group><field name="room_id" options="{'no_create': True}"/><field name="reason" placeholder="e.g. Air conditioner repair"/></group>
+                        <group><field name="date_from"/><field name="date_to"/></group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hotel_room_block" model="ir.actions.act_window">
+        <field name="name">Out of Order</field>
+        <field name="res_model">hotel.room.block</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Every room is in service</p>
+            <p>Add a period here and the room can't be booked on those nights.</p></field>
+    </record>
+
+    <record id="view_hotel_floor_list" model="ir.ui.view">
+        <field name="name">hotel.floor.list</field>
+        <field name="model">hotel.floor</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="company_id" groups="base.group_multi_company"/></tree>
+        </field>
+    </record>
+    <record id="action_hotel_floor" model="ir.actions.act_window">
+        <field name="name">Floors</field><field name="res_model">hotel.floor</field><field name="view_mode">tree</field>
+    </record>
+    <record id="view_hotel_amenity_list" model="ir.ui.view">
+        <field name="name">hotel.amenity.list</field>
+        <field name="model">hotel.amenity</field>
+        <field name="arch" type="xml"><tree editable="bottom"><field name="name"/></tree></field>
+    </record>
+    <record id="action_hotel_amenity" model="ir.actions.act_window">
+        <field name="name">Amenities</field><field name="res_model">hotel.amenity</field><field name="view_mode">tree</field>
+    </record>
+    <record id="view_hotel_tax_band_list" model="ir.ui.view">
+        <field name="name">hotel.tax.band.list</field>
+        <field name="model">hotel.tax.band</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="price_from"/><field name="price_to"/>
+                <field name="tax_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="company_id" column_invisible="1"/><field name="currency_id" column_invisible="1"/>
+            </tree>
+        </field>
+    </record>
+    <record id="action_hotel_tax_band" model="ir.actions.act_window">
+        <field name="name">Room Tax Bands</field><field name="res_model">hotel.tax.band</field><field name="view_mode">tree</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Does your room tax depend on the price?</p>
+            <p>Add one line per price band and pick the Odoo taxes for it. Each night is compared with the bands by its own price,
+            extra guests included. Without bands, the taxes on the room type are used. Ask your accountant for the current rates.</p></field>
+    </record>
+
+    <record id="view_hotel_rate_plan_list" model="ir.ui.view">
+        <field name="name">hotel.rate.plan.list</field>
+        <field name="model">hotel.rate.plan</field>
+        <field name="arch" type="xml">
+            <tree><field name="sequence" widget="handle"/><field name="name"/><field name="description"/><field name="company_id" groups="base.group_multi_company"/></tree>
+        </field>
+    </record>
+    <record id="view_hotel_rate_plan_form" model="ir.ui.view">
+        <field name="name">hotel.rate.plan.form</field>
+        <field name="model">hotel.rate.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Bed and Breakfast"/></h1></div>
+                    <group><field name="description" placeholder="Room with breakfast"/><field name="company_id" groups="base.group_multi_company" readonly="id"/></group>
+                    <p class="text-muted">The first line that fits the night, the weekday and the room type gives the price, so put special
+                        dates above normal seasons. A night that fits no line uses the price of the room type.</p>
+                    <field name="rule_ids">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name" placeholder="e.g. Winter season"/>
+                            <field name="room_type_id" options="{'no_create': True}" placeholder="All"/>
+                            <field name="date_from"/><field name="date_to"/>
+                            <field name="mon" string="Mo"/><field name="tue" string="Tu"/><field name="wed" string="We"/><field name="thu" string="Th"/><field name="fri" string="Fr"/><field name="sat" string="Sa"/><field name="sun" string="Su"/>
+                            <field name="price"/>
+                            <field name="own_extra" optional="show"/>
+                            <field name="extra_adult" readonly="not own_extra" optional="show"/>
+                            <field name="extra_child" readonly="not own_extra" optional="show"/>
+                            <field name="company_id" column_invisible="1"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hotel_rate_plan" model="ir.actions.act_window">
+        <field name="name">Rate Plans</field><field name="res_model">hotel.rate.plan</field><field name="view_mode">tree,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Prices by season and weekday</p>
+            <p>You can take bookings without a rate plan: the price of the room type is used.</p></field>
+    </record>
+
+    <record id="view_hotel_property_form" model="ir.ui.view">
+        <field name="name">hotel.property.form</field>
+        <field name="model">hotel.property</field>
+        <field name="arch" type="xml">
+            <form create="false" delete="false">
+                <sheet>
+                    <field name="is_india" invisible="1"/>
+                    <h1><field name="company_id"/></h1>
+                    <group>
+                        <group string="Front Desk">
+                            <field name="tz"/>
+                            <field name="checkin_time" widget="float_time"/>
+                            <field name="checkout_time" widget="float_time"/>
+                            <field name="clean_only"/>
+                            <field name="card_text"/>
+                        </group>
+                        <group string="Prices and Folio">
+                            <field name="rate_plan_id" options="{'no_create': True}"/>
+                            <field name="price_manager_only"/>
+                            <field name="room_product_id" options="{'no_create': True}"/>
+                            <field name="auto_close"/>
+                            <field name="supply_at_hotel" invisible="not is_india"/>
+                        </group>
+                        <group string="Guest ID">
+                            <field name="require_id"/>
+                            <field name="id_retention_days"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_product_template_form_hotel" model="ir.ui.view">
+        <field name="name">product.template.form.hotel</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']" position="after"><field name="hotel_extra" groups="scidecs_hotel.group_hotel_manager"/></xpath>
+        </field>
+    </record>
+    <record id="view_hotel_extra_list" model="ir.ui.view">
+        <field name="name">hotel.extra.list</field>
+        <field name="model">product.product</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree><field name="name"/><field name="lst_price"/><field name="taxes_id" widget="many2many_tags"/></tree>
+        </field>
+    </record>
+    <record id="action_hotel_extra" model="ir.actions.act_window">
+        <field name="name">Extras</field><field name="res_model">product.product</field><field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_hotel_extra_list"/>
+        <field name="domain">[('hotel_extra', '=', True)]</field>
+        <field name="context">{'default_hotel_extra': True, 'default_type': 'service', 'default_purchase_ok': False}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Add what guests can buy</p>
+            <p>Laundry, airport transfer, extra breakfast: anything the front desk puts on a folio.</p></field>
+    </record>
+</odoo>

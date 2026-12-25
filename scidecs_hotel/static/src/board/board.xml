@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="scidecs_hotel.Board">
+        <div class="o_hotel_board d-flex flex-column h-100 bg-view">
+            <t t-if="this.state.data">
+                <div class="o_hotel_top d-flex flex-wrap align-items-center gap-2 p-2 border-bottom">
+                    <button class="btn btn-primary" t-if="this.state.data.types.length" t-on-click="() => this.newBooking()">New Booking</button>
+                    <div class="btn-group" role="group" aria-label="Dates">
+                        <button class="btn btn-secondary" title="Earlier" aria-label="Earlier" t-on-click="() => this.shift(-7)"><span class="o_hotel_glyph">&#8249;</span></button>
+                        <button class="btn btn-secondary" t-on-click="() => this.goToday()">Today</button>
+                        <button class="btn btn-secondary" title="Later" aria-label="Later" t-on-click="() => this.shift(7)"><span class="o_hotel_glyph">&#8250;</span></button>
+                    </div>
+                    <input type="date" class="form-control w-auto" aria-label="Go to date" t-att-value="this.state.data.start" t-on-change="(ev) => this.goTo(ev)"/>
+                    <div class="btn-group d-none d-md-inline-flex" role="group" aria-label="Number of days">
+                        <t t-foreach="[7, 14, 31]" t-as="n" t-key="n">
+                            <button class="btn btn-secondary" t-att-class="{ active: this.state.days === n }" t-on-click="() => this.setDays(n)"><t t-out="n"/> days</button>
+                        </t>
+                    </div>
+                    <div class="ms-md-auto d-flex flex-wrap gap-2">
+                        <button class="o_hotel_stat" t-on-click="() => this.openList('arrivals')"><b t-out="this.state.data.stats.arrivals"/> arriving</button>
+                        <button class="o_hotel_stat" t-on-click="() => this.openList('departures')"><b t-out="this.state.data.stats.departures"/> leaving</button>
+                        <button class="o_hotel_stat" t-on-click="() => this.openList('in_house')"><b t-out="this.state.data.stats.in_house"/> in house</button>
+                        <button class="o_hotel_stat" t-on-click="() => this.openList('dirty')"><b t-out="this.state.data.stats.dirty"/> to clean</button>
+                        <span class="o_hotel_stat o_hotel_free"><b t-out="this.state.data.stats.free"/> free tonight</span>
+                    </div>
+                </div>
+
+                <div t-if="!this.state.data.types.length" class="m-auto text-center p-4" style="max-width: 520px;">
+                    <img src="/scidecs_hotel/static/description/icon.png" alt="" class="mb-3 mx-auto d-block" style="width: 72px;"/>
+                    <h2>Set up your rooms first</h2>
+                    <t t-if="this.state.data.manager">
+                        <p class="text-muted">Tell the app your room types, prices and room numbers. It takes about a minute, and then you can book from this board.</p>
+                        <button class="btn btn-primary btn-lg" t-on-click="() => this.setupRooms()">Set Up Rooms</button>
+                    </t>
+                    <p t-else="" class="text-muted">Ask a hotel manager to set up the rooms.</p>
+                </div>
+
+                <div t-else="" class="o_hotel_grid flex-grow-1 overflow-auto">
+                    <div class="o_hotel_row o_hotel_head">
+                        <div class="o_hotel_name">Room</div>
+                        <div class="o_hotel_days" t-att-style="this.columns">
+                            <t t-foreach="this.state.data.days" t-as="day" t-key="day.date">
+                                <div class="o_hotel_day" t-att-class="{ o_hotel_today: day.today, o_hotel_weekend: day.weekend }">
+                                    <small t-out="day.dow"/><b t-out="day.day"/><small t-out="day.month"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                    <t t-foreach="this.state.data.types" t-as="type" t-key="type.id">
+                        <div class="o_hotel_row o_hotel_type">
+                            <button class="o_hotel_name btn btn-link text-start" t-on-click="() => this.toggle(type.id)">
+                                <span class="o_hotel_caret" t-out="this.state.closed[type.id] ? '▸' : '▾'"/><t t-out="type.name"/>
+                            </button>
+                            <div class="o_hotel_days" t-att-style="this.columns">
+                                <t t-foreach="type.free" t-as="free" t-key="free_index">
+                                    <div class="o_hotel_count" t-att-class="{ o_hotel_full: free lt 1 }" title="Rooms free this night"><t t-out="free"/></div>
+                                </t>
+                            </div>
+                        </div>
+                        <t t-if="!this.state.closed[type.id]">
+                            <t t-foreach="type.waiting" t-as="lane" t-key="'w' + lane_index">
+                                <div class="o_hotel_row">
+                                    <div class="o_hotel_name text-muted fst-italic">No room yet</div>
+                                    <div class="o_hotel_days o_hotel_waiting" t-att-style="this.columns">
+                                        <t t-foreach="lane" t-as="bar" t-key="bar.key">
+                                            <button class="o_hotel_bar" t-attf-class="o_hotel_{{bar.css}}" t-att-style="this.barStyle(bar)" t-att-title="bar.tip" t-on-click="() => this.openBar(bar)"><t t-out="bar.label"/></button>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                            <t t-foreach="type.rooms" t-as="room" t-key="room.id">
+                                <div class="o_hotel_row">
+                                    <div class="o_hotel_name">
+                                        <span class="o_hotel_dot" t-attf-class="o_hotel_hk_{{room.hk}}" t-att-title="room.hk"/>
+                                        <b t-out="room.name"/> <small class="text-muted" t-if="room.floor"><t t-out="room.floor"/></small>
+                                    </div>
+                                    <div class="o_hotel_days" t-att-style="this.columns">
+                                        <t t-foreach="this.state.data.days" t-as="day" t-key="day.date">
+                                            <button class="o_hotel_cell" t-att-class="{ o_hotel_today: day.today, o_hotel_weekend: day.weekend }" t-att-data-date="day.date" t-att-data-room="room.name"
+                                                    t-attf-aria-label="Book room {{room.name}} on {{day.date}}" t-on-click="() => this.newBooking(day.date, room, type.id)"/>
+                                        </t>
+                                        <t t-foreach="room.bars" t-as="bar" t-key="bar.key">
+                                            <button class="o_hotel_bar" t-attf-class="o_hotel_{{bar.css}}" t-att-style="this.barStyle(bar)" t-att-title="bar.tip" t-on-click="() => this.openBar(bar)"><span t-if="bar.vip" class="me-1">★</span><t t-out="bar.label"/></button>
+                                        </t>
+                                    </div>
+                                </div>
+                            </t>
+                        </t>
+                    </t>
+                    <div class="o_hotel_legend d-flex flex-wrap gap-3 p-2 small text-muted">
+                        <span><i class="o_hotel_key o_hotel_confirmed"/> Confirmed</span><span><i class="o_hotel_key o_hotel_inhouse"/> In house</span>
+                        <span><i class="o_hotel_key o_hotel_late"/> Overdue</span><span><i class="o_hotel_key o_hotel_left"/> Checked out</span>
+                        <span><i class="o_hotel_key o_hotel_blocked"/> Out of order</span>
+                        <span><i class="o_hotel_dot o_hotel_hk_dirty"/> Dirty</span><span><i class="o_hotel_dot o_hotel_hk_cleaning"/> Cleaning</span>
+                        <span><i class="o_hotel_dot o_hotel_hk_clean"/> Clean</span>
+                        <span>Click a free day to book it.</span>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
