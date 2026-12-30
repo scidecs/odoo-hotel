@@ -80,10 +80,12 @@ The source tree is in Odoo 19 form. `python3 scripts/make_series.py <17|18|19|20
 
 ## Usage reporting and update alerts
 
-After an install or upgrade from Apps, an administrator is asked once for an email or phone number for update alerts and
-set-up help. *Skip* sends no contact details and you are not asked again. The daily usage report is separate: see it, or turn it off, in Updates & Alerts.
+The app sends nothing until an administrator allows it. After an install or upgrade from Apps, an administrator is asked once:
+*Allow* or *No thanks*. Leaving the page counts as no. The answer can be changed in *Hotel > Updates & Alerts*.
 
-The app checks once a day for updates and critical fixes and shows them in *Hotel > Updates & Alerts*. The daily report
-contains an install ID, the Odoo address, company names and country, Odoo and app versions, user counts,
-record counts for this app and an alert contact if you entered one. Never guests, ID documents, bookings, rates or amounts.
-Turn it off on the same screen. Each administrator gets one to-do per new version, removed after the upgrade.
+If allowed, the app sends Scidecs a short report once a day and shows new versions and critical fixes on that screen. The report contains
+an install ID, the Odoo address, company names and country, Odoo and app versions, user counts, record counts for this app and an alert contact if you entered one.
+Never guests, ID documents, bookings, rates or amounts. Scidecs may look up public information about your company to understand who uses its apps.
+Privacy policy: https://www.scidecs.com/privacy
+
+Each administrator gets one to-do per new version, removed after the upgrade.
